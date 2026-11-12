@@ -192,6 +192,13 @@ const photos: Photo[] = [
     caption: ["The Stone Path", "Kintsugi Station"],
     tags: [OUT],
   },
+  {
+    id: "estate-courtyard",
+    src: "/assets/images/grounds/estate-courtyard.webp",
+    alt: "Paved courtyard terrace shaded by lush canopy trees and decorative urns at Kintsugi Station",
+    caption: ["Estate Courtyard", "Kintsugi Station"],
+    tags: [OUT],
+  },
 ];
 
 const featuredIds = ["passage", "veranda", "king", "jacuzzi", "cinema", "garden"];

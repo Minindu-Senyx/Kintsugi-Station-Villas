@@ -32,6 +32,11 @@ const heroSlides: HeroSlide[] = [
     position: "50% 60%",
   },
   {
+    src: "/assets/images/grounds/estate-courtyard.webp",
+    alt: "Paved courtyard terrace shaded by lush canopy trees and decorative urns at Kintsugi Station",
+    position: "50% 55%",
+  },
+  {
     src: "/assets/images/villas/acland/acland-bedroom-wide.webp",
     alt: "The bedroom at Villa Acland, with windows onto the trees",
     position: "50% 60%",
