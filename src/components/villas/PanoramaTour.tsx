@@ -93,16 +93,22 @@ export default function PanoramaTour({ tours, villaName }: { tours: Tour[]; vill
         </div>
       </div>
 
-      <div
-        ref={stageRef}
-        role="region"
-        aria-label={`360° view of ${villaName}: ${tours[index].name}`}
-        className="mt-6 h-[22rem] w-full overflow-hidden bg-marble sm:h-[30rem] lg:h-[34rem]"
-      />
+      <div className="relative mt-6">
+        <div
+          ref={stageRef}
+          role="region"
+          aria-label={`360° view of ${villaName}: ${tours[index].name}`}
+          className="h-[22rem] w-full overflow-hidden bg-marble sm:h-[30rem] lg:h-[34rem]"
+        />
+        <div className="pointer-events-none absolute left-3 top-3 z-10 rounded-[2px] bg-black/55 px-2.5 py-1 text-[0.72rem] tracking-wider uppercase text-white/90 backdrop-blur-xs">
+          360° Panorama
+        </div>
+      </div>
+
       <p className="mt-3 text-[0.82rem] text-ink-soft">
         {failed
           ? "The 360° view could not load. Please try again later."
-          : "Click and drag to look around, or use two fingers on a phone. The buttons in the corner zoom in and go full screen."}
+          : "Click and drag to look around in 360°, or use two fingers on a phone. The buttons in the corner zoom in and go full screen."}
       </p>
     </div>
   );

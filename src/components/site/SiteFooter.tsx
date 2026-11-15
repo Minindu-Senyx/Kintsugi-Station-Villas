@@ -1,6 +1,6 @@
 import Link from "next/link";
 import SiteLogo from "@/components/site/SiteLogo";
-import { bookHref, contact, primaryEmail, primaryPhone, social } from "@/lib/site";
+import { bookHref, contact, primaryEmail, primaryPhone, secondaryPhone, social } from "@/lib/site";
 
 const explore = [
   { href: "/", label: "Home" },
@@ -33,6 +33,12 @@ export default function SiteFooter() {
               <li>
                 <a href={primaryPhone.whatsappHref} target="_blank" rel="noopener noreferrer" className={link}>
                   {primaryPhone.phone}
+                  <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a href={secondaryPhone.whatsappHref} target="_blank" rel="noopener noreferrer" className={link}>
+                  {secondaryPhone.phone}
                   <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
                 </a>
               </li>

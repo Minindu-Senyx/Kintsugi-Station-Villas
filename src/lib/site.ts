@@ -65,8 +65,9 @@ export const messageForm = {
   subject: "New message from the Kintsugi Station website",
 };
 
-/** The first owner and email are the "main" contact in the footer. */
+/** The first owner, manager, and email are the contacts in the footer. */
 export const primaryPhone = contact.people[0];
+export const secondaryPhone = contact.people[2];
 export const primaryEmail = contact.emails[0];
 
 /* No Facebook or YouTube page exists yet: add them here once they're created. */

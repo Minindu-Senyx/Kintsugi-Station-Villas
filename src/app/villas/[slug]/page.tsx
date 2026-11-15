@@ -177,10 +177,10 @@ export default async function VillaDetailPage({ params }: { params: Promise<{ sl
       <section id="look-around" className="scroll-mt-16 border-t border-line bg-linen">
         <div className="frame px-5 py-16 lg:px-[3.625rem] lg:py-[4.2rem]">
           <p data-reveal="up" className={eyebrow}>
-            In 360°
+            360° View
           </p>
           <h2 data-reveal="up" style={delay(100)} className={`mb-10 mt-4 ${h2}`}>
-            Look around
+            Look around in 360°
           </h2>
           <PanoramaTour tours={villa.tours} villaName={villa.name} />
         </div>
