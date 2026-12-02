@@ -14,7 +14,7 @@ export default function BookOnAirbnb() {
         {order.map((key) => {
           const l = airbnbListings[key];
           const awards = l.badges.map((badge) => badge.replace(" of homes", ""));
-          const proof = [l.rating && `${l.rating.score.toFixed(1)} · ${l.rating.count} reviews`, ...awards].filter(Boolean);
+          const proof = [l.rating && `${l.rating.score.toFixed(1)} Star ratings`, ...awards].filter(Boolean);
           return (
             <li key={key} className="grid gap-4 border-t border-line py-5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
               <div>

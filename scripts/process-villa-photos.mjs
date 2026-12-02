@@ -46,7 +46,7 @@ const photos = [
   // Avalon Villa (Villa 2)
   ["Villa 2", "CPP08552-HDR.JPG", "villas/avalon", "avalon-patio", HERO],
   ["Villa 2", "CPP08572-HDR.JPG", "villas/avalon", "avalon-courtyard-seat"],
-  ["Villa 2", "CPP08767-HDR.JPG", "villas/avalon", "avalon-courtyard"],
+  ["Villa 2", "CPP08767-HDR.JPG", "villas/avalon", "avalon-courtyard", PHOTO, false, true],
   ["Villa 2", "CPP08776-HDR.JPG", "villas/avalon", "avalon-courtyard-path"],
   ["Villa 2", "CPP08587-HDR.JPG", "villas/avalon", "avalon-veranda-walk"],
   ["Villa 2", "CPP08575-HDR.JPG", "villas/avalon", "avalon-veranda-dining"],
@@ -92,20 +92,48 @@ const photos = [
   ["360", "CAM_20261001132849_0050_D copy.jpg", "tours", "avalon-courtyard", PANORAMA, true],
 ];
 
+/** Lift shadows and warm up underexposed exterior shots without clipping highlights. */
+async function liftShadows(pipeline) {
+  const { data, info } = await pipeline.removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const lutR = new Uint8Array(256);
+  const lutG = new Uint8Array(256);
+  const lutB = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) {
+    const x = i / 255;
+    const y = Math.pow(x, 0.57);
+    const s = y * y * (3 - 2 * y);
+    const v = 0.78 * y + 0.22 * s;
+    lutR[i] = Math.min(255, Math.max(0, Math.round(v * 255 * 1.03)));
+    lutG[i] = Math.min(255, Math.max(0, Math.round(v * 255 * 1.01)));
+    lutB[i] = Math.min(255, Math.max(0, Math.round(v * 255 * 0.97)));
+  }
+  for (let i = 0; i < data.length; i += 3) {
+    data[i] = lutR[data[i]];
+    data[i + 1] = lutG[data[i + 1]];
+    data[i + 2] = lutB[data[i + 2]];
+  }
+  return sharp(data, { raw: { width: info.width, height: info.height, channels: 3 } }).modulate({
+    saturation: 1.15,
+  });
+}
+
 async function run() {
   if (!fs.existsSync(source)) {
     throw new Error(`Missing ${source}. Put the camera originals in a "Villa" folder in the project root.`);
   }
   let done = 0;
-  for (const [folder, file, dest, name, size = PHOTO, isPanorama = false] of photos) {
+  for (const [folder, file, dest, name, size = PHOTO, isPanorama = false, needsLift = false] of photos) {
     const input = path.join(source, folder, file);
     const outDir = path.join(out, dest);
     fs.mkdirSync(outDir, { recursive: true });
-    const pipeline = sharp(input).rotate();
+    let pipeline = sharp(input).rotate();
     if (isPanorama) {
       pipeline.resize({ width: size, withoutEnlargement: true });
     } else {
       pipeline.resize({ width: size, height: size, fit: "inside", withoutEnlargement: true });
+    }
+    if (needsLift) {
+      pipeline = await liftShadows(pipeline);
     }
     const info = await pipeline.webp({ quality: isPanorama ? 70 : 80, effort: 5 }).toFile(path.join(outDir, `${name}.webp`));
     done += 1;

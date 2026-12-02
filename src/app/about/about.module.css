@@ -45,13 +45,17 @@
 .hostCopy { padding-block: 30px; border-block: 1px solid var(--color-line); }
 .hostCopy .bodyCopy { margin-top: 24px; }
 .team { padding: 0 64px 100px; max-width: 1280px; margin: auto; }
-.teamGrid { border-top: 1px solid var(--color-line); padding-top: 50px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; }
-.teamHeading { max-width: 350px; }
-.teamCopy { min-width: 0; }
+.teamGrid { border-top: 1px solid var(--color-line); padding-top: 50px; display: grid; grid-template-columns: 1.15fr 350px; gap: 64px; align-items: center; }
+.teamContent { min-width: 0; }
+.teamHeading { max-width: 420px; }
+.teamCopy { min-width: 0; margin-top: 28px; }
 .teamList { display: grid; gap: 28px; }
 .teamMember + .teamMember { border-top: 1px solid var(--color-line); padding-top: 28px; }
 .teamName { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-gold); margin-top: 16px; }
 .role { color: var(--color-muted); }
+.teamPortrait { position: relative; aspect-ratio: 4 / 5; }
+.teamPortrait::after { content: ""; position: absolute; inset: 16px; border: 1px solid #f7f0df55; pointer-events: none; }
+.teamPortraitPhoto { object-fit: cover; object-position: 50% 68%; }
 .quote { font: italic 25px/1.4 var(--font-serif); }
 .quoteMark { height: 30px; font-size: 42px; }
 @media (max-width: 1050px) {
@@ -64,7 +68,7 @@
   .materials { padding: 76px 40px; }
   .hosting { padding: 0 40px 76px; gap: 40px; }
   .team { padding: 0 40px 76px; }
-  .teamGrid { gap: 40px; }
+  .teamGrid { grid-template-columns: 1fr 290px; gap: 40px; }
 }
 @media (max-width: 700px) {
   .hero { display: block; min-height: 0; padding: 40px 24px 44px; }
@@ -90,4 +94,5 @@
   .hostCopy { padding-block: 28px; }
   .team { padding: 0 24px 56px; }
   .teamGrid { grid-template-columns: 1fr; gap: 30px; padding-top: 34px; }
+  .teamPortrait { width: 100%; max-width: 360px; margin: auto; }
 }

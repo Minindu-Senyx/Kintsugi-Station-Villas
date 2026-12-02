@@ -151,7 +151,7 @@ export default function HomePage() {
             <div data-reveal="up" style={delay(150)} className="lg:max-w-[34rem]">
               <TestimonialCarousel items={featuredTestimonials} />
               <p className="mt-6 border-t border-line pt-4 text-[0.82rem] text-ink-soft">
-                Rated {airbnbListings.avalon.rating?.score.toFixed(1)} on Airbnb. Guest favourite, in the top 5% of homes.{" "}
+                {airbnbListings.avalon.rating?.score.toFixed(1)} Star ratings on Airbnb. Verified Airbnb Superhost, Guest favourite, in the top 5% of homes.{" "}
                 <a href={airbnbUrl("avalon")} target="_blank" rel="noopener noreferrer" className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
                   Read all reviews
                   <span className="sr-only"> (opens in a new tab)</span>

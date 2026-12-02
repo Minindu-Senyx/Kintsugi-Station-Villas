@@ -18,7 +18,7 @@ export type AirbnbListing = {
   /** Airbnb's own awards for the listing, shown as written there. */
   badges: string[];
   /** Overall Airbnb rating. Left out where a listing has too few reviews to quote. */
-  rating?: { score: number; count: number };
+  rating?: { score: number };
 };
 
 export const airbnbListings: Record<ListingKey, AirbnbListing> = {
@@ -31,8 +31,8 @@ export const airbnbListings: Record<ListingKey, AirbnbListing> = {
     beds: 4,
     bathrooms: 3,
     nightlyUSD: 355,
-    badges: ["Guest favourite", "Top 5% of homes"],
-    rating: { score: 5.0, count: 15 },
+    badges: ["Verified Airbnb Superhost", "Guest favourite", "Top 5% of homes"],
+    rating: { score: 5.0 },
   },
   acland: {
     key: "acland",
@@ -43,8 +43,8 @@ export const airbnbListings: Record<ListingKey, AirbnbListing> = {
     beds: 1,
     bathrooms: 1,
     nightlyUSD: 148,
-    badges: ["Guest favourite", "Top 10% of homes"],
-    rating: { score: 5.0, count: 16 },
+    badges: ["Verified Airbnb Superhost", "Guest favourite", "Top 5% of homes"],
+    rating: { score: 5.0 },
   },
   both: {
     key: "both",

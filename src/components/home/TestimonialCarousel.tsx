@@ -44,6 +44,7 @@ export default function TestimonialCarousel({ items }: { items: Testimonial[] })
           </blockquote>
           <figcaption className="mt-[1rem] text-[0.75rem] leading-[1.2rem] text-muted">
             {current.name} · {current.date} · {current.stay}
+            {current.translatedFrom && ` · Translated from ${current.translatedFrom}`}
           </figcaption>
         </figure>
       </div>

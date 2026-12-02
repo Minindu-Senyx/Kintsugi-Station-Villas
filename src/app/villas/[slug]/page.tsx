@@ -45,7 +45,7 @@ export default async function VillaDetailPage({ params }: { params: Promise<{ sl
   const sister = airbnbListings[sisterVilla.slug];
   const bookUrl = airbnbUrl(villa.slug);
   const proof = [
-    listing.rating && `${listing.rating.score.toFixed(1)} on Airbnb · ${listing.rating.count} reviews`,
+    listing.rating && `${listing.rating.score.toFixed(1)} Star ratings`,
     ...listing.badges,
   ].filter(Boolean);
 
@@ -100,14 +100,24 @@ export default async function VillaDetailPage({ params }: { params: Promise<{ sl
       {/* Key facts */}
       <section className="border-b border-line bg-linen">
         <div className="frame px-5 py-7 lg:px-[3.625rem]">
-          <dl className="grid grid-cols-2 gap-y-6 gap-x-4 sm:grid-cols-4 sm:divide-x sm:divide-line">
+          <dl className="grid grid-cols-2 gap-y-6 gap-x-4 lg:grid-cols-5 lg:divide-x lg:divide-line">
             {[
-              { term: "Sleeps", value: `Up to ${villa.specs.maxGuests}`, note: `${villa.specs.bedrooms} ${villa.specs.bedrooms === 1 ? "bedroom" : "bedrooms"}, ${villa.specs.beds} ${villa.specs.beds === 1 ? "bed" : "beds"}` },
+              {
+                term: "Sleeps",
+                value: `Up to ${villa.specs.maxGuests}`,
+                note: `${villa.specs.bedrooms} ${villa.specs.bedrooms === 1 ? "bedroom with AC" : "bedrooms (all with AC)"}, ${villa.specs.beds} ${villa.specs.beds === 1 ? "bed" : "beds"}`,
+              },
               { term: "Bathrooms", value: String(villa.specs.bathrooms), note: "Hot water throughout" },
-              { term: "Feature", value: villa.specs.feature, note: villa.specs.setting },
+              { term: "Feature", value: villa.specs.feature, note: villa.specs.featureNote },
+              { term: "Location", value: "Kandy Hillside", note: villa.specs.setting },
               { term: "Airbnb rate", value: `USD ${villa.specs.nightlyUSD} / night`, note: "Weekly 10% off · monthly 30% off" },
             ].map((f, i) => (
-              <div key={f.term} data-reveal="up" style={delay(i * 70)} className="flex flex-col sm:px-6 sm:first:pl-0 sm:last:pr-0">
+              <div
+                key={f.term}
+                data-reveal="up"
+                style={delay(i * 70)}
+                className="flex flex-col last:col-span-2 lg:px-5 lg:first:pl-0 lg:last:col-span-1 lg:last:pr-0"
+              >
                 <dt className={label}>{f.term}</dt>
                 <dd className="mt-2 font-serif text-[1.3rem] leading-[1.15] text-ink">{f.value}</dd>
                 <dd className="mt-1 text-[0.78rem] leading-[1.15rem] text-muted">{f.note}</dd>

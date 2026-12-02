@@ -3,12 +3,12 @@ import Image from "next/image";
 import { QuoteMark } from "@/components/brand/QuoteMark";
 import { founders } from "@/lib/founders";
 import styles from "./about.module.css";
-import { team } from "@/lib/team";
+import { team, teamPhoto } from "@/lib/team";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The philosophy of restoration — where Japanese wabi-sabi meets the timeless mist of the Kandy hills at Kintsugi Station.",
+    "Two restored private villas set on a quiet, tree-filled Kandy hillside — a short walk from the Temple of the Tooth and the heart of town.",
 };
 
 const materials = [
@@ -62,10 +62,10 @@ export default function AboutPage() {
         <h1
           className={styles.heroTitle}
         >
-          The Philosophy of Restoration
+          Restored Homes in the Kandy Hills
         </h1>
         <p className={styles.heroIntro}>
-          Where Japanese wabi-sabi philosophy meets the timeless mist of the Kandy hills.
+          Two private hillside villas surrounded by lush forest canopy, just a short walk from the Temple of the Tooth and the centre of Kandy.
         </p>
         <div className={styles.heroImage}>
           <Image
@@ -96,30 +96,28 @@ export default function AboutPage() {
           <div className={styles.copyInner}>
             <Label>Our Story</Label>
             <h2 className={styles.sectionTitle}>
-              More Than a Villa,
+              A Quiet Sanctuary,
               <br />
-              A Meeting of Worlds
+              Minutes from the Centre
             </h2>
             <div className={styles.prose}>
               <p>
-                Kintsugi Station is named for the Japanese art of kintsugi — the practice of mending what is broken
-                with gold, finding deeper beauty in the scars. It is a philosophy that reminds us that life&rsquo;s
-                imperfections are not flaws, but part of a richer story.
+                Kintsugi Station was born from a love of restoring characterful old homes rather than replacing them —
+                preserving original Ceylon teak, hand-laid stone and wide open verandas while thoughtfully updating every
+                room for today&rsquo;s traveller.
               </p>
               <p>
-                Set in the misty hills of Kandy, our villa is a sanctuary dedicated to slowing down, mending the
-                spirit, and finding beauty in simplicity. Here, Japanese wabi-sabi meets Sri Lanka&rsquo;s colonial
-                hill-country railway heritage — a place where time moves differently, and the everyday feels
-                extraordinary.
+                Set among mature trees on a tranquil Kandy hillside, Avalon Villa and Villa Acland feel like a hidden
+                forest retreat: mornings begin with mountain mist drifting over the Hanthana range, birdsong in the
+                canopy and monkeys passing through the garden.
               </p>
               <p>
-                Once a station along a journey, Kintsugi Station is now a destination — a private home for those who
-                seek stillness, connection and renewal, surrounded by lush mountain valleys and the gentle rhythm of
-                nature.
+                Yet step outside the gate and Kandy is right at your feet — the Temple of the Tooth, Kandy Lake and
+                the city&rsquo;s cafés, shops and cultural landmarks are all just a short walk down the hill.
               </p>
             </div>
             <div className={styles.signature}>
-              <Signoff>Beauty Lives On</Signoff>
+              <Signoff>At Home in Kandy</Signoff>
             </div>
           </div>
         </div>
@@ -217,33 +215,44 @@ export default function AboutPage() {
       {/* The People Behind Your Stay */}
       <section className={styles.team}>
         <div className={styles.teamGrid}>
-          <div className={styles.teamHeading}>
-            <Label>The People Behind Your Stay</Label>
-            <h2 className={styles.sectionTitle}>
-              Meet the Kandy Team
-            </h2>
+          <div className={styles.teamContent}>
+            <div className={styles.teamHeading}>
+              <Label>The People Behind Your Stay</Label>
+              <h2 className={styles.sectionTitle}>
+                Meet the Kandy Team
+              </h2>
+            </div>
+            <div className={styles.teamCopy}>
+              <ul className={styles.teamList}>
+                {team.map((member) => (
+                  <li key={member.name} className={styles.teamMember}>
+                    {member.quote ? (
+                      <blockquote>
+                        <QuoteMark className={styles.quoteMark} />
+                        <p className={styles.quote}>
+                          {member.quote}
+                        </p>
+                      </blockquote>
+                    ) : (
+                      <p className={styles.bodyCopy}>{member.about}</p>
+                    )}
+                    <p className={styles.teamName}>
+                      {member.name}
+                      <span className={styles.role}> · {member.role}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className={styles.teamCopy}>
-            <ul className={styles.teamList}>
-              {team.map((member) => (
-                <li key={member.name} className={styles.teamMember}>
-                  {member.quote ? (
-                    <blockquote>
-                      <QuoteMark className={styles.quoteMark} />
-                      <p className={styles.quote}>
-                        {member.quote}
-                      </p>
-                    </blockquote>
-                  ) : (
-                    <p className={styles.bodyCopy}>{member.about}</p>
-                  )}
-                  <p className={styles.teamName}>
-                    {member.name}
-                    <span className={styles.role}> · {member.role}</span>
-                  </p>
-                </li>
-              ))}
-            </ul>
+          <div className={styles.teamPortrait}>
+            <Image
+              src={teamPhoto.src}
+              alt={teamPhoto.alt}
+              fill
+              sizes="(min-width: 900px) 28vw, 100vw"
+              className={styles.teamPortraitPhoto}
+            />
           </div>
         </div>
       </section>

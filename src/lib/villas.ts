@@ -48,6 +48,7 @@ export type Villa = {
     maxGuests: number;
     /** The one feature that sets this villa apart, shown beside the specs. */
     feature: string;
+    featureNote: string;
     view: string;
     setting: string;
     nightlyUSD: number;
@@ -79,16 +80,16 @@ export const villas: Record<"avalon" | "acland", Villa> = {
       "Library",
       "Private garden",
       "Fast Wi-Fi",
-      "Air conditioning",
+      "All bedrooms with AC",
       "Free parking",
       "Breakfast included",
     ],
     summary:
-      "A restored three-bedroom villa on a quiet Kandy hillside, a short walk from the Temple of the Tooth. Open verandas, a private garden, balconies, a library, a cinema room and a jacuzzi hot tub, with views across the forest to the Hanthana mountain range.",
+      "A secluded three-bedroom hillside sanctuary surrounded by forest canopy and birdsong, yet just a short walk from the Temple of the Tooth, Kandy Lake, and the city centre. Open verandas, a private garden, balconies, a library, a cinema room and a jacuzzi hot tub.",
     description: [
-      "Avalon Villa sits among trees on a Kandy hillside, a short walk from the Temple of the Tooth and about 15 minutes on foot from the lake and city centre. It sleeps up to six, and the whole villa and its garden are yours for the length of your stay.",
-      "Days here centre on the open verandah, the spacious living and dining areas, the private garden and the balconies, where monkeys and birds are regular visitors. The views take in sunrises, morning mist, the forest, the Hanthana mountain range and the lights of Kandy at night.",
-      "Inside there is a fully equipped kitchen, a library, a cinema room with a projector and a jacuzzi hot tub. Breakfast is included, and the team can arrange home-cooked meals, transfers, tours and anything else you need.",
+      "Surrounded by lush forest canopy, birdsong and cool hillside air, Avalon Villa feels worlds away from the bustle — yet the Temple of the Tooth, Kandy Lake and the centre of town with its shops, cafés and main attractions are all just a short walk down the hill. Stepping through the gate feels like entering a secluded nature retreat, with the entire three-bedroom villa and private garden reserved exclusively for up to six guests.",
+      "Days here move at the unhurried pace of the hillside: morning mist lifting over the Hanthana mountains, breakfast on the open verandah, and regular visits from tropical birds and monkeys in the trees — before strolling into town for the Temple of the Tooth or returning to watch the lights of Kandy come alive below.",
+      "Inside there is a fully equipped kitchen, a library, a cinema room with a projector screen and full surround sound, and a jacuzzi hot tub. Breakfast is included, and the team can arrange home-cooked meals, transfers, tours and anything else you need.",
     ],
     specs: {
       bedrooms: airbnbListings.avalon.bedrooms,
@@ -96,8 +97,9 @@ export const villas: Record<"avalon" | "acland", Villa> = {
       bathrooms: airbnbListings.avalon.bathrooms,
       maxGuests: airbnbListings.avalon.sleeps,
       feature: "Jacuzzi Hot Tub",
+      featureNote: "Garden view",
       view: "Forest, Hanthana Mountains & Kandy City Lights",
-      setting: "Kandy hillside, 1.2 km from the Temple of the Tooth",
+      setting: "1.2 km from the Temple of the Tooth",
       nightlyUSD: airbnbListings.avalon.nightlyUSD,
     },
     heroImage: avalon("avalon-patio"),
@@ -117,7 +119,7 @@ export const villas: Record<"avalon" | "acland", Villa> = {
           "Two king-size bedrooms and one twin room",
           "French doors to a balcony or the garden",
           "Vaulted timber ceilings",
-          "Air conditioning and fans",
+          "Air conditioning in all bedrooms, plus fans",
         ],
         photos: [
           { src: avalon("avalon-bedroom-king"), alt: "King-size bed with a timber headboard under a vaulted ceiling, with French doors to the garden", caption: "King-size bedroom with French doors" },
@@ -151,12 +153,12 @@ export const villas: Record<"avalon" | "acland", Villa> = {
         name: "Library & Cinema",
         badge: "Indoor living · Film nights",
         description:
-          "A room lined with bookshelves, with a deep sectional sofa and a projector screen for film nights. A Bluetooth sound system is included.",
+          "A room lined with bookshelves, with a deep sectional sofa and a projector screen with full surround sound system for film nights.",
         features: [
           "Floor-to-ceiling bookshelves",
           "Projector and screen",
           "Deep sectional sofa",
-          "Bluetooth sound system",
+          "Full surround sound system",
         ],
         photos: [
           { src: avalon("avalon-library"), alt: "Sectional sofa facing built-in white bookshelves under a timber ceiling", caption: "The library, with its bookshelves and sectional sofa" },
@@ -286,11 +288,10 @@ export const villas: Record<"avalon" | "acland", Villa> = {
         category: "Comfort & Leisure",
         items: [
           "Fast Wi-Fi and a dedicated workspace",
-          "Air conditioning, fans and hot water",
-          "Cinema room with projector and Bluetooth sound system",
+          "AC in all bedrooms, fans and hot water",
+          "Cinema room with projector screen and full surround sound system",
           "Library, games and a vintage piano",
           "Laundry, a safe and free parking",
-          "Mosquito nets, vaporizers and an electronic mosquito catcher",
           "Baby cot, mattress and high chair",
           "MagGo wireless charger and charging ports",
         ],
@@ -318,15 +319,15 @@ export const villas: Record<"avalon" | "acland", Villa> = {
       "Fully equipped kitchen",
       "Private garden",
       "Fast Wi-Fi",
-      "Air conditioning",
+      "Bedroom with AC",
       "Free parking",
       "Breakfast included",
     ],
     summary:
-      "A private one-bedroom villa beside Avalon Villa, made for two. A king-size bed, two balconies, a fully equipped kitchen and a leafy setting alive with birdsong, a short walk from the centre of Kandy.",
+      "A secluded one-bedroom sanctuary beside Avalon Villa, surrounded by forest canopy and birdsong yet just a short walk from the Temple of the Tooth, Kandy Lake, and the centre of town. Made for two, with a king-size bed, two balconies and a full kitchen.",
     description: [
-      "Villa Acland sits in the grounds of Avalon Villa, among the same trees and quiet hillside. It was made for couples, honeymooners and solo travellers who want stillness close to the centre of Kandy, and it sleeps two.",
-      "The bedroom has a king-size bed, and there are two balconies for slow mornings with a view of the trees, the birds and the occasional macaque. A fully equipped kitchen, air conditioning and a Bluetooth speaker make it easy to settle in.",
+      "Tucked among old trees on the quiet hillside grounds of Avalon Villa, Villa Acland offers rare natural tranquility while keeping Kandy's centre, the Temple of the Tooth, Kandy Lake and every major attraction just a short walk away. Designed for couples, honeymooners and solo travellers (sleeps two), it lets you wake to birdsong and misty forest air without ever feeling far from town.",
+      "The bedroom has a king-size bed, and there are two private balconies for slow mornings among the treetops, watching tropical birds and the occasional macaque. A fully equipped kitchen, air conditioning and a Bluetooth speaker make it easy to settle in.",
       "Breakfast is included, and the team can arrange home-cooked meals, transfers, tours and anything else you need, or leave you to your own devices when you'd rather have quiet.",
     ],
     specs: {
@@ -335,8 +336,9 @@ export const villas: Record<"avalon" | "acland", Villa> = {
       bathrooms: airbnbListings.acland.bathrooms,
       maxGuests: airbnbListings.acland.sleeps,
       feature: "Two Private Balconies",
+      featureNote: "Overlooking the garden and trees",
       view: "Garden, Trees & Birdlife",
-      setting: "In the grounds of Avalon Villa, Kandy",
+      setting: "In the grounds of Avalon Villa",
       nightlyUSD: airbnbListings.acland.nightlyUSD,
     },
     heroImage: acland("acland-exterior-garden"),
@@ -485,11 +487,10 @@ export const villas: Record<"avalon" | "acland", Villa> = {
         category: "Comfort & Leisure",
         items: [
           "Fast Wi-Fi and a dedicated workspace",
-          "Air conditioning, fans and hot water",
+          "AC in the bedroom, fans and hot water",
           "TV and a Bluetooth speaker",
           "Games and a vintage piano",
           "Laundry, a safe and free parking",
-          "Mosquito nets, vaporizers and an electronic mosquito catcher",
           "Baby cot, mattress and high chair",
           "MagGo wireless charger and charging ports",
         ],

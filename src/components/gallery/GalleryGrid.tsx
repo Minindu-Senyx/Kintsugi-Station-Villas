@@ -186,11 +186,11 @@ const photos: Photo[] = [
     tags: [OUT],
   },
   {
-    id: "path",
-    src: "/assets/images/grounds/entrance-path.webp",
-    alt: "Stone path beside a moss-covered wall at the entrance to Kintsugi Station",
-    caption: ["The Stone Path", "Kintsugi Station"],
-    tags: [OUT],
+    id: "courtyard-wall",
+    src: "/assets/images/villas/avalon/avalon-courtyard-path.webp",
+    alt: "Paved courtyard beside a mossy stone wall, clay urns and lush hillside trees at Avalon Villa",
+    caption: ["Courtyard & Stone Wall", "Avalon Villa"],
+    tags: [AVALON, OUT],
   },
   {
     id: "estate-courtyard",
