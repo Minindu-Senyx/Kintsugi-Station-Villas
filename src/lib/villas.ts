@@ -87,9 +87,7 @@ export const villas: Record<"avalon" | "acland", Villa> = {
     summary:
       "A secluded three-bedroom hillside sanctuary surrounded by forest canopy and birdsong, yet just a short walk from the Temple of the Tooth, Kandy Lake, and the city centre. Open verandas, a private garden, balconies, a library, a cinema room and a jacuzzi hot tub.",
     description: [
-      "Surrounded by lush forest canopy, birdsong and cool hillside air, Avalon Villa feels worlds away from the bustle — yet the Temple of the Tooth, Kandy Lake and the centre of town with its shops, cafés and main attractions are all just a short walk down the hill. Stepping through the gate feels like entering a secluded nature retreat, with the entire three-bedroom villa and private garden reserved exclusively for up to six guests.",
-      "Days here move at the unhurried pace of the hillside: morning mist lifting over the Hanthana mountains, breakfast on the open verandah, and regular visits from tropical birds and monkeys in the trees — before strolling into town for the Temple of the Tooth or returning to watch the lights of Kandy come alive below.",
-      "Inside there is a fully equipped kitchen, a library, a cinema room with a projector screen and full surround sound, and a jacuzzi hot tub. Breakfast is included, and the team can arrange home-cooked meals, transfers, tours and anything else you need.",
+      "Avalon Villa is a private three-bedroom retreat for up to six, a short walk from Kandy Lake and the Temple of the Tooth. Watch the morning mist lift over the Hanthana mountains from the open verandah, or unwind in the private garden, library, cinema room or jacuzzi hot tub.",
     ],
     specs: {
       bedrooms: airbnbListings.avalon.bedrooms,
@@ -326,9 +324,7 @@ export const villas: Record<"avalon" | "acland", Villa> = {
     summary:
       "A secluded one-bedroom sanctuary beside Avalon Villa, surrounded by forest canopy and birdsong yet just a short walk from the Temple of the Tooth, Kandy Lake, and the centre of town. Made for two, with a king-size bed, two balconies and a full kitchen.",
     description: [
-      "Tucked among old trees on the quiet hillside grounds of Avalon Villa, Villa Acland offers rare natural tranquility while keeping Kandy's centre, the Temple of the Tooth, Kandy Lake and every major attraction just a short walk away. Designed for couples, honeymooners and solo travellers (sleeps two), it lets you wake to birdsong and misty forest air without ever feeling far from town.",
-      "The bedroom has a king-size bed, and there are two private balconies for slow mornings among the treetops, watching tropical birds and the occasional macaque. A fully equipped kitchen, air conditioning and a Bluetooth speaker make it easy to settle in.",
-      "Breakfast is included, and the team can arrange home-cooked meals, transfers, tours and anything else you need, or leave you to your own devices when you'd rather have quiet.",
+      "Tucked among old trees on Avalon Villa's hillside grounds, Villa Acland is a private one-bedroom stay for two, a short walk from Kandy Lake and the Temple of the Tooth. It has a king-size bed, a fully equipped kitchen and two private balconies for slow mornings among the treetops.",
     ],
     specs: {
       bedrooms: airbnbListings.acland.bedrooms,
