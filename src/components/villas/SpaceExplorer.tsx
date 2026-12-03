@@ -55,10 +55,10 @@ export default function SpaceExplorer({ spaces }: { spaces: RoomSpace[] }) {
         </div>
       </div>
 
-      <div key={activeSpace.id} className="enter-fade grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <div key={activeSpace.id} className="enter-fade grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Description */}
         <div className="lg:col-span-4">
-          <p className="eyebrow text-[0.7rem] tracking-[0.2em] text-muted">{activeSpace.badge}</p>
+          <p className="text-[0.7rem] leading-tight tracking-[0.2em] text-muted uppercase">{activeSpace.badge}</p>
           <h3 className="mt-3 font-serif text-[1.8rem] leading-[1.15] text-ink">{activeSpace.name}</h3>
           <p className="mt-4 text-[0.92rem] leading-[1.55rem] text-ink-soft">{activeSpace.description}</p>
         </div>

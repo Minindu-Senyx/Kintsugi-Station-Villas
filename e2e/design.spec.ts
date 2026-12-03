@@ -7,11 +7,11 @@ for (const path of pages) {
   test.describe(path, () => {
     test("fits the screen, has one h1 and a main landmark", async ({ page }) => {
       await page.goto(path);
-      const { scrollWidth, innerWidth } = await page.evaluate(() => ({
+      const { scrollWidth, clientWidth } = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
-        innerWidth: window.innerWidth,
+        clientWidth: document.documentElement.clientWidth,
       }));
-      expect(scrollWidth, "horizontal overflow").toBeLessThanOrEqual(innerWidth);
+      expect(scrollWidth, "horizontal overflow").toBeLessThanOrEqual(clientWidth);
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("main#main-content")).toHaveCount(1);
     });

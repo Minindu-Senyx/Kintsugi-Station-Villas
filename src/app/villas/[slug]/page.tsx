@@ -61,7 +61,7 @@ export default async function VillaDetailPage({ params }: { params: Promise<{ sl
 
         <div className="frame relative flex h-full flex-col justify-end px-5 pb-10 pt-28 sm:pb-12 lg:justify-center lg:px-[3.625rem] lg:pt-16">
           <div className="max-w-2xl">
-            <p style={delay(100)} className="enter-rise eyebrow text-[0.72rem] tracking-[0.2em] text-white/90">
+            <p style={delay(100)} className="enter-rise text-[0.72rem] leading-tight tracking-[0.2em] text-white/90 uppercase">
               {villa.eyebrow}
             </p>
             <h1 style={delay(200)} className="enter-rise mt-4 font-serif text-[2.8rem] leading-[1.05] text-white sm:text-[3.6rem] lg:text-[4.2rem]">
