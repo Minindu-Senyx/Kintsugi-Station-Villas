@@ -138,7 +138,7 @@ export default async function VillaDetailPage({ params }: { params: Promise<{ sl
               <h2 data-reveal="up" style={delay(100)} className={`mt-4 ${h2}`}>
                 {villa.name}
               </h2>
-              <div className="mt-6 space-y-4 text-[0.95rem] leading-[1.55rem] text-ink-soft">
+              <div className="mt-6 space-y-4 text-[1rem] leading-[1.6rem] text-ink-soft">
                 {villa.description.map((paragraph, i) => (
                   <p key={paragraph} data-reveal="up" style={delay(180 + i * 80)}>
                     {paragraph}
@@ -161,7 +161,7 @@ export default async function VillaDetailPage({ params }: { params: Promise<{ sl
             <h3 className={label}>Included in your stay</h3>
             <ul className="mt-4 grid gap-x-12 sm:grid-cols-2">
               {villa.inclusions.map((inc) => (
-                <li key={inc} className="border-b border-line py-3 text-[0.9rem] leading-[1.4rem] text-ink-soft">
+                <li key={inc} className="border-b border-line py-3 text-[1rem] leading-[1.5rem] text-ink-soft">
                   {inc}
                 </li>
               ))}
@@ -218,10 +218,10 @@ export default async function VillaDetailPage({ params }: { params: Promise<{ sl
           <div data-reveal="up">
             <p className={eyebrow}>Also at Kintsugi Station</p>
             <h2 className="mt-4 font-serif text-[1.9rem] leading-[1.1] text-ink">{sisterVilla.name}</h2>
-            <p className="mt-2 text-[0.9rem] text-ink-soft">
+            <p className="mt-2 text-[1rem] text-ink-soft">
               {sister.bedrooms} {sister.bedrooms === 1 ? "bedroom" : "bedrooms"} · sleeps {sister.sleeps} · USD {sister.nightlyUSD} a night
             </p>
-            <p className="mt-3 text-[0.9rem] leading-[1.4rem] text-ink-soft">
+            <p className="mt-3 text-[1rem] leading-[1.5rem] text-ink-soft">
               Or book both villas together for up to {airbnbListings.both.sleeps} guests.
             </p>
             <p className="mt-4">
@@ -237,7 +237,7 @@ export default async function VillaDetailPage({ params }: { params: Promise<{ sl
             <p className="mt-2 font-serif text-[1.6rem] leading-none">
               USD {villa.specs.nightlyUSD} <span className="font-sans text-[0.78rem] text-muted">/ night</span>
             </p>
-            <p className="mt-2 text-[0.82rem] text-muted">{discountNote}. Breakfast is included.</p>
+            <p className="mt-2 text-[1rem] text-ink-soft">{discountNote}. Breakfast is included.</p>
             <a
               href={bookUrl}
               target="_blank"

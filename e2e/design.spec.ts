@@ -57,7 +57,7 @@ for (const path of pages) {
 test("home hero is a real villa photograph that loads", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator("main section").first().locator("img").first();
-  await expect(hero).toHaveAttribute("src", /\/assets\/images\/villas\//);
+  await expect(hero).toHaveAttribute("src", /assets(\/|%2F)images(\/|%2F)villas/);
   expect(await hero.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
 });
 

@@ -29,7 +29,10 @@ export default function SiteHeader() {
           </Link>
         </div>
 
-        <div className="ml-auto lg:hidden">
+        <div className="ml-auto flex items-center gap-3 lg:hidden">
+          <Link href={bookHref} className="sheen btn-primary btn-compact hidden sm:inline-flex">
+            Book on Airbnb
+          </Link>
           <MobileMenu />
         </div>
       </div>

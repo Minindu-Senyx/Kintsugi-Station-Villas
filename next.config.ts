@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    // Serve the original photography untouched — no resizing or recompression.
-    unoptimized: true,
+    // Each screen gets a right-sized copy of the photo; 85 keeps the photography crisp.
+    qualities: [85],
   },
   experimental: {
     // Animates route changes with React's <ViewTransition> (see app/layout).

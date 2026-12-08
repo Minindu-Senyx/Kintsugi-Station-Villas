@@ -36,7 +36,7 @@ export default function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-nav"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="relative grid size-10 place-items-center text-ink"
+        className="relative grid size-11 place-items-center text-ink"
       >
         <Menu size={22} strokeWidth={1.5} className={`${icon} ${open ? "rotate-90 opacity-0" : ""}`} />
         <X size={22} strokeWidth={1.5} className={`${icon} ${open ? "" : "-rotate-90 opacity-0"}`} />

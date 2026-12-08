@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
 import { EB_Garamond, Figtree } from "next/font/google";
 import SiteHeader from "@/components/site/SiteHeader";
@@ -53,6 +53,9 @@ export const metadata: Metadata = {
     images: ["/assets/brand/og-image.jpg"],
   },
 };
+
+// Matches --color-ivory, so phone browser bars blend into the page.
+export const viewport: Viewport = { themeColor: "#f6f3ee" };
 
 export default function RootLayout({
   children,

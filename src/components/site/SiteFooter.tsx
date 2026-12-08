@@ -13,7 +13,7 @@ const explore = [
 ];
 
 const heading = "text-[0.75rem] font-medium uppercase tracking-[0.18em] text-on-dark-muted";
-const link = "inline-block py-[0.28rem] text-[0.85rem] text-on-dark transition-[color,translate] duration-500 ease-soft hover:translate-x-[0.2rem] hover:text-gold-light";
+const link = "inline-flex min-h-11 items-center lg:min-h-0 py-[0.28rem] text-[0.85rem] text-on-dark transition-[color,translate] duration-500 ease-soft hover:translate-x-[0.2rem] hover:text-gold-light";
 
 export default function SiteFooter() {
   return (

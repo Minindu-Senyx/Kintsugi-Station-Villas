@@ -8,9 +8,10 @@ test.describe("logo", () => {
     for (const link of await links.all()) {
       await expect(link).toHaveAttribute("href", "/");
       const img = link.locator("img");
+      await img.scrollIntoViewIfNeeded(); // the footer logo loads lazily
       await expect(img).toBeVisible();
       // The picture actually loaded (not a broken image).
-      expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
     }
   });
 

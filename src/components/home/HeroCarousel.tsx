@@ -50,7 +50,7 @@ export default function HeroCarousel({
   }, [playing, count]);
 
   const go = (step: number) => setIndex((i) => (i + step + count) % count);
-  const control = "grid size-6 place-items-center text-white/90 transition-colors hover:text-white";
+  const control = "grid size-11 lg:size-6 place-items-center text-white/90 transition-colors hover:text-white";
 
   return (
     <section
@@ -76,7 +76,7 @@ export default function HeroCarousel({
         )}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,36,50,0.62)_0%,rgba(12,36,50,0.42)_60%,rgba(12,36,50,0.58)_100%)] lg:bg-[linear-gradient(90deg,rgba(12,36,50,0.7)_0%,rgba(12,36,50,0.34)_50%,rgba(12,36,50,0.04)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,36,50,0.62)_0%,rgba(12,36,50,0.52)_60%,rgba(12,36,50,0.58)_100%)] lg:bg-[linear-gradient(90deg,rgba(12,36,50,0.7)_0%,rgba(12,36,50,0.34)_50%,rgba(12,36,50,0.04)_100%)]"
         />
       </div>
 
@@ -84,7 +84,7 @@ export default function HeroCarousel({
         {children}
 
         <div
-          className="mt-6 flex items-center gap-1"
+          className="mt-6 flex items-center gap-2 lg:gap-1"
           role="group"
           aria-label="Slideshow controls"
           onMouseEnter={() => setOnControls(true)}
@@ -104,7 +104,7 @@ export default function HeroCarousel({
               onClick={() => setIndex(i)}
               aria-label={`Show photo ${i + 1} of ${count}`}
               aria-current={i === index ? "true" : undefined}
-              className="grid size-6 place-items-center"
+              className="hidden size-6 place-items-center lg:grid"
             >
               <span
                 aria-hidden="true"
@@ -118,7 +118,7 @@ export default function HeroCarousel({
           <button
             type="button"
             onClick={() => setPaused(running)}
-            className="link-underline ml-3 min-h-6 text-[0.8rem] text-white"
+            className="link-underline ml-3 min-h-11 min-w-11 lg:min-h-6 lg:min-w-0 text-[0.8rem] text-white"
           >
             {running ? "Pause" : "Play"}
             <span className="sr-only"> slideshow</span>

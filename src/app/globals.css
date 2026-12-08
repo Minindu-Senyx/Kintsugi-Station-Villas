@@ -80,11 +80,16 @@ dialog :focus-visible,
 .on-dark :focus-visible {
   outline-color: var(--color-gold-light);
 }
-main:focus {
+/* <main> takes focus from the skip link: ring it for keyboard users only. */
+main:focus:not(:focus-visible) {
   outline: none;
 }
+main:focus-visible {
+  outline-offset: -2px;
+}
 /* The date inputs are invisible overlays: ring their whole field instead. */
-label:has(.picker-input:focus-visible) {
+/* (:focus-within, because Tab also stops on parts inside the date input.) */
+label:has(.picker-input):focus-within {
   outline: 2px solid var(--color-gold-hover);
   outline-offset: -2px;
 }
@@ -100,7 +105,6 @@ label:has(.picker-input:focus-visible) {
   color: #fff;
   font-size: 0.875rem;
   transform: translateY(-200%);
-  transition: transform 0.2s ease;
 }
 .skip-link:focus {
   transform: none;

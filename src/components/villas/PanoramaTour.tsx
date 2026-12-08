@@ -17,6 +17,7 @@ import type { PanoramaTour as Tour } from "@/lib/villas";
 export default function PanoramaTour({ tours, villaName }: { tours: Tour[]; villaName: string }) {
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<Viewer | null>(null);
@@ -51,6 +52,7 @@ export default function PanoramaTour({ tours, villaName }: { tours: Tour[]; vill
               touchmoveTwoFingers: true,
               moveInertia: false,
             });
+            viewerRef.current.addEventListener("ready", () => setReady(true), { once: true });
           })
           .catch(() => setFailed(true));
       },
@@ -100,9 +102,11 @@ export default function PanoramaTour({ tours, villaName }: { tours: Tour[]; vill
           aria-label={`360° view of ${villaName}: ${tours[index].name}`}
           className="h-[22rem] w-full overflow-hidden bg-marble sm:h-[30rem] lg:h-[34rem]"
         />
-        <div className="pointer-events-none absolute left-3 top-3 z-10 rounded-[2px] bg-black/55 px-2.5 py-1 text-[0.72rem] tracking-wider uppercase text-white/90 backdrop-blur-xs">
-          360° Panorama
-        </div>
+        {ready && (
+          <div className="pointer-events-none absolute left-3 top-3 z-10 rounded-[2px] bg-black/55 px-2.5 py-1 text-[0.72rem] tracking-wider uppercase text-white/90 backdrop-blur-xs">
+            360° Panorama
+          </div>
+        )}
       </div>
 
       <p className="mt-3 text-[0.82rem] text-ink-soft">

@@ -59,11 +59,11 @@ export default function HomePage() {
       <HeroCarousel slides={heroSlides} bar={<BookingBar />}>
         <h1
           style={delay(150)}
-          className="enter-rise max-w-[30rem] font-serif text-[2.5rem] leading-[1.08] text-white [text-shadow:0_1px_14px_rgba(6,20,30,0.45)] lg:text-[2.98rem] lg:leading-[3.02rem]"
+          className="enter-rise max-w-[30rem] font-serif text-[2.5rem] leading-[1.08] text-white sm:text-[3rem] [text-shadow:0_1px_14px_rgba(6,20,30,0.45)] lg:text-[2.98rem] lg:leading-[3.02rem]"
         >
           Two private villas in the hills of Kandy
         </h1>
-        <p style={delay(400)} className="enter-rise mt-[1rem] max-w-[24rem] text-[0.95rem] leading-[1.35rem] text-white [text-shadow:0_1px_10px_rgba(6,20,30,0.55)]">
+        <p style={delay(400)} className="enter-rise mt-[1rem] max-w-[24rem] text-[1rem] leading-[1.45rem] text-white [text-shadow:0_1px_10px_rgba(6,20,30,0.55)]">
           A short walk from the Temple of the Tooth. Each villa is yours alone for the length of your stay.
         </p>
       </HeroCarousel>
@@ -74,7 +74,7 @@ export default function HomePage() {
           <div data-reveal="up" className="max-w-[30rem]">
             <p className={eyebrow}>The villas</p>
             <h2 className={`mt-4 ${h2}`}>Two villas, one quiet hillside</h2>
-            <p className="mt-4 text-[0.95rem] leading-[1.5rem] text-ink-soft">
+            <p className="mt-4 text-[1rem] leading-[1.55rem] text-ink-soft">
               Each villa is reserved for one party at a time, with breakfast included.
             </p>
           </div>
@@ -96,10 +96,10 @@ export default function HomePage() {
                     </div>
                   </Link>
                   <h3 className="mt-5 font-serif text-[1.7rem] leading-none text-ink">{villa.name}</h3>
-                  <p className="mt-2 text-[0.88rem] text-ink-soft">
+                  <p className="mt-2 text-[1rem] text-ink-soft">
                     {l.bedrooms} {l.bedrooms === 1 ? "bedroom" : "bedrooms"} · sleeps {l.sleeps} · from USD {l.nightlyUSD} a night
                   </p>
-                  <p className="mt-3 max-w-[26rem] text-[0.9rem] leading-[1.4rem] text-ink-soft">{villa.short}</p>
+                  <p className="mt-3 max-w-[26rem] text-[1rem] leading-[1.5rem] text-ink-soft">{villa.short}</p>
                   <p className="mt-3">
                     <Link href={`/villas/${villa.slug}`} className={textLink}>
                       View {villa.name}
@@ -110,7 +110,7 @@ export default function HomePage() {
             })}
           </div>
 
-          <p data-reveal="up" className="mt-10 border-t border-line pt-5 text-[0.88rem] text-ink-soft">
+          <p data-reveal="up" className="mt-10 border-t border-line pt-5 text-[1rem] text-ink-soft">
             Travelling in a larger group? Book both villas together: sleeps {airbnbListings.both.sleeps}, USD {airbnbListings.both.nightlyUSD} a night.{" "}
             <Link href="/villas" className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
               Compare the villas
@@ -150,7 +150,7 @@ export default function HomePage() {
             </div>
             <div data-reveal="up" style={delay(150)} className="lg:max-w-[34rem]">
               <TestimonialCarousel items={featuredTestimonials} />
-              <p className="mt-6 border-t border-line pt-4 text-[0.82rem] text-ink-soft">
+              <p className="mt-6 border-t border-line pt-4 text-[1rem] text-ink-soft">
                 {airbnbListings.avalon.rating?.score.toFixed(1)} Star ratings on Airbnb. Verified Airbnb Superhost, Guest favourite, in the top 5% of homes.{" "}
                 <a href={airbnbUrl("avalon")} target="_blank" rel="noopener noreferrer" className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
                   Read all reviews
@@ -169,7 +169,7 @@ export default function HomePage() {
             <div data-reveal="up">
               <p className={eyebrow}>Book</p>
               <h2 className={`mt-4 ${h2}`}>Book your stay</h2>
-              <p className="mt-4 max-w-[20rem] text-[0.92rem] leading-[1.45rem] text-ink-soft">
+              <p className="mt-4 max-w-[20rem] text-[1rem] leading-[1.55rem] text-ink-soft">
                 Booked securely on Airbnb. Meals, transfers and tours can be arranged once you&rsquo;ve booked.
               </p>
             </div>
@@ -187,7 +187,7 @@ export default function HomePage() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-4 text-[0.82rem] text-muted">{discountNote}.</p>
+              <p className="mt-4 text-[1rem] text-ink-soft">{discountNote}.</p>
               <Link
                 href={bookHref}
                 className="sheen btn-primary mt-6"

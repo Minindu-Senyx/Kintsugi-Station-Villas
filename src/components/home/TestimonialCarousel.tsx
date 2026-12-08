@@ -54,11 +54,11 @@ export default function TestimonialCarousel({ items }: { items: Testimonial[] })
           type="button"
           onClick={() => go(-1)}
           aria-label="Previous review"
-          className="grid size-[2rem] place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-gold hover:text-gold"
+          className="grid size-11 lg:size-[2rem] place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-gold hover:text-gold"
         >
           <ChevronLeft className="size-[0.9rem]" strokeWidth={1.6} aria-hidden="true" />
         </button>
-        <div className="flex items-center">
+        <div className="hidden items-center lg:flex">
           {items.map((t, i) => (
             <button
               key={t.name}
@@ -81,7 +81,7 @@ export default function TestimonialCarousel({ items }: { items: Testimonial[] })
           type="button"
           onClick={() => go(1)}
           aria-label="Next review"
-          className="grid size-[2rem] place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-gold hover:text-gold"
+          className="grid size-11 lg:size-[2rem] place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-gold hover:text-gold"
         >
           <ChevronRight className="size-[0.9rem]" strokeWidth={1.6} aria-hidden="true" />
         </button>

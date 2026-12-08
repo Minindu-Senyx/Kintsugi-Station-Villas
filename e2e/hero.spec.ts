@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
  * The home hero carousel. A fake clock stands in for the 6-second wait between photos:
  * it is frozen as soon as it is installed, so only `runFor` ever moves time on.
  */
-const PHOTOS = 5;
+const PHOTOS = 6;
 
 async function freezeClock(page: Page) {
   await page.clock.install();
@@ -46,11 +46,13 @@ test.describe("hero carousel", () => {
     await expect(hero(page).locator("img")).toHaveCount(PHOTOS);
   });
 
-  test("has previous, next and per-photo controls", async ({ page }) => {
+  test("has previous, next and per-photo controls", async ({ page, isMobile }) => {
     await page.getByRole("button", { name: "Next photo" }).click();
     await expect(status(page)).toContainText(photo(2));
     await page.getByRole("button", { name: "Previous photo" }).click();
     await expect(status(page)).toContainText(photo(1));
+    // Phones show only the arrows: the per-photo dots are too small to tap.
+    if (isMobile) return;
     await page.getByRole("button", { name: `Show photo 3 of ${PHOTOS}` }).click();
     await expect(status(page)).toContainText(photo(3));
     await expect(page.getByRole("button", { name: `Show photo 3 of ${PHOTOS}` })).toHaveAttribute("aria-current", "true");
