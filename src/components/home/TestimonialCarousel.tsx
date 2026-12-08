@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Testimonial } from "@/lib/testimonials";
 
 /*
- * One guest review at a time, set large. Guests are picked by name, or stepped
+ * One guest review at a time, set large. Reviews are stepped through
  * with the arrows, the arrow keys or a swipe. It never advances on its own:
  * moving text is hard to read, and it would pull focus from anyone using a
  * screen reader.
@@ -56,28 +56,7 @@ export default function TestimonialCarousel({ items }: { items: Testimonial[] })
       </div>
 
       <div className="mt-6 flex items-center gap-3 border-t border-line pt-4">
-        <div role="group" aria-label="Choose a review" className="hidden flex-1 flex-wrap gap-x-5 lg:flex">
-          {items.map((t, i) => (
-            <button
-              key={t.name}
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-current={i === index ? "true" : undefined}
-              className={`relative min-h-8 min-w-6 font-serif text-[0.95rem] transition-colors ${
-                i === index ? "text-gold" : "text-muted hover:text-ink"
-              }`}
-            >
-              {t.name}
-              <span
-                aria-hidden="true"
-                className={`absolute inset-x-0 bottom-0 h-px origin-left bg-gold transition-transform duration-500 ease-soft ${
-                  i === index ? "scale-x-100" : "scale-x-0"
-                }`}
-              />
-            </button>
-          ))}
-        </div>
-        <p className="mr-auto text-[0.75rem] tracking-[0.14em] text-muted lg:hidden">
+        <p className="mr-auto text-[0.75rem] tracking-[0.14em] text-muted">
           {index + 1} / {count}
         </p>
         <button type="button" onClick={() => go(-1)} aria-label="Previous review" className={arrow}>
