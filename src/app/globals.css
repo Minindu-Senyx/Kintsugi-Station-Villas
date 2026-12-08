@@ -225,6 +225,38 @@ label:has(.picker-input):focus-within {
   animation-delay: var(--d, 0ms);
 }
 
+/* Home hero: the two panels wipe open from the middle, the headline rises word by word. */
+@keyframes wipe-left {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes wipe-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes word-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+.hero-wipe-left {
+  animation: wipe-left 1.3s var(--ease-soft) var(--d, 0ms) backwards;
+}
+.hero-wipe-right {
+  animation: wipe-right 1.3s var(--ease-soft) var(--d, 0ms) backwards;
+}
+.hero-word {
+  animation: word-up 1s var(--ease-soft) var(--d, 0ms) backwards;
+}
+
 /* Hero photography drifts in from slightly closer, then holds still. */
 .enter-settle {
   animation: settle 9s var(--ease-soft) both;

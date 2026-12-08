@@ -5,9 +5,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Testimonial } from "@/lib/testimonials";
 
 /*
- * One guest review at a time, stepped with the arrows, the dots, the arrow
- * keys or a swipe. It never advances on its own: moving text is hard to
- * read, and it would pull focus from anyone using a screen reader.
+ * One guest review at a time, set large. Guests are picked by name, or stepped
+ * with the arrows, the arrow keys or a swipe. It never advances on its own:
+ * moving text is hard to read, and it would pull focus from anyone using a
+ * screen reader.
  */
 export default function TestimonialCarousel({ items }: { items: Testimonial[] }) {
   const [index, setIndex] = useState(0);
@@ -16,6 +17,8 @@ export default function TestimonialCarousel({ items }: { items: Testimonial[] })
   const current = items[index];
 
   const go = (step: number) => setIndex((i) => (i + step + count) % count);
+  const arrow =
+    "grid size-11 place-items-center rounded-full border border-line-strong text-ink-soft transition-colors hover:border-gold hover:text-gold";
 
   return (
     <div
@@ -36,58 +39,53 @@ export default function TestimonialCarousel({ items }: { items: Testimonial[] })
         if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
       }}
     >
-      <div aria-live="polite" className="min-h-[17rem] sm:min-h-[13rem] lg:min-h-[11.5rem]">
-        {/* Keyed so each review remounts and fades in afresh. */}
-        <figure key={index} aria-roledescription="slide" className="enter-fade">
-          <blockquote className="font-serif text-[1.3rem] leading-[1.7rem] text-ink">
-            <p>&ldquo;{current.excerpt}&rdquo;</p>
+      <div aria-live="polite" className="min-h-[21rem] sm:min-h-[16rem] lg:min-h-[15rem]">
+        {/* Keyed so each review remounts and rises in afresh. */}
+        <figure key={index} aria-roledescription="slide" className="enter-rise">
+          <span aria-hidden="true" className="block h-[2.4rem] font-serif text-[5rem] leading-none text-gold">
+            &ldquo;
+          </span>
+          <blockquote className="font-serif text-[1.45rem] leading-[1.9rem] text-ink lg:text-[1.65rem] lg:leading-[2.2rem]">
+            <p>{current.excerpt}</p>
           </blockquote>
-          <figcaption className="mt-[1rem] text-[0.75rem] leading-[1.2rem] text-muted">
-            {current.name} · {current.date} · {current.stay}
+          <figcaption className="mt-5 text-[0.8rem] leading-[1.2rem] text-muted">
+            <span className="font-medium text-ink">{current.name}</span> · {current.date} · {current.stay}
             {current.translatedFrom && ` · Translated from ${current.translatedFrom}`}
           </figcaption>
         </figure>
       </div>
 
-      <div className="mt-[1.4rem] flex items-center gap-[1rem]">
-        <button
-          type="button"
-          onClick={() => go(-1)}
-          aria-label="Previous review"
-          className="grid size-11 lg:size-[2rem] place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-gold hover:text-gold"
-        >
-          <ChevronLeft className="size-[0.9rem]" strokeWidth={1.6} aria-hidden="true" />
-        </button>
-        <div className="hidden items-center lg:flex">
+      <div className="mt-6 flex items-center gap-3 border-t border-line pt-4">
+        <div role="group" aria-label="Choose a review" className="hidden flex-1 flex-wrap gap-x-5 lg:flex">
           {items.map((t, i) => (
             <button
               key={t.name}
               type="button"
               onClick={() => setIndex(i)}
-              aria-label={`Show review ${i + 1} of ${count}`}
               aria-current={i === index ? "true" : undefined}
-              className="grid size-6 place-items-center"
+              className={`relative min-h-8 min-w-6 font-serif text-[0.95rem] transition-colors ${
+                i === index ? "text-gold" : "text-muted hover:text-ink"
+              }`}
             >
+              {t.name}
               <span
                 aria-hidden="true"
-                className={`block size-[0.38rem] rounded-full transition-colors duration-500 ${
-                  i === index ? "bg-gold" : "bg-line hover:bg-gold/60"
+                className={`absolute inset-x-0 bottom-0 h-px origin-left bg-gold transition-transform duration-500 ease-soft ${
+                  i === index ? "scale-x-100" : "scale-x-0"
                 }`}
               />
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => go(1)}
-          aria-label="Next review"
-          className="grid size-11 lg:size-[2rem] place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-gold hover:text-gold"
-        >
-          <ChevronRight className="size-[0.9rem]" strokeWidth={1.6} aria-hidden="true" />
-        </button>
-        <p className="ml-auto text-[0.7rem] tracking-[0.14em] text-muted">
-          {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+        <p className="mr-auto text-[0.75rem] tracking-[0.14em] text-muted lg:hidden">
+          {index + 1} / {count}
         </p>
+        <button type="button" onClick={() => go(-1)} aria-label="Previous review" className={arrow}>
+          <ChevronLeft className="size-4" strokeWidth={1.6} aria-hidden="true" />
+        </button>
+        <button type="button" onClick={() => go(1)} aria-label="Next review" className={arrow}>
+          <ChevronRight className="size-4" strokeWidth={1.6} aria-hidden="true" />
+        </button>
       </div>
     </div>
   );

@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import HouseCards from "@/components/beach/HouseCards";
+import BookSection from "@/components/home/BookSection";
 import HomeHero from "@/components/home/HomeHero";
 import TestimonialCarousel from "@/components/home/TestimonialCarousel";
-import { beachHouses, enquireHref } from "@/lib/beachHouses";
-import { airbnbListings, airbnbUrl, bookHref, discountNote } from "@/lib/booking";
+import { airbnbListings, airbnbUrl } from "@/lib/booking";
 import { delay } from "@/lib/motion";
 import { featuredTestimonials } from "@/lib/testimonials";
 import { allVillas } from "@/lib/villas";
@@ -120,81 +120,31 @@ export default function HomePage() {
 
       {/* Guest reviews */}
       <section className="bg-linen">
-        <div className="frame px-5 py-16 lg:px-[3.625rem] lg:py-[4.2rem]">
-          <div className="grid gap-8 lg:grid-cols-[22rem_1fr] lg:gap-12">
-            <div data-reveal="up">
-              <p className={eyebrow}>Guest reviews</p>
-              <h2 className={`mt-4 ${h2}`}>What guests say</h2>
-            </div>
-            <div data-reveal="up" style={delay(150)} className="lg:max-w-[34rem]">
-              <TestimonialCarousel items={featuredTestimonials} />
-              <p className="mt-6 border-t border-line pt-4 text-[1rem] text-ink-soft">
-                {airbnbListings.avalon.rating?.score.toFixed(1)} Star ratings on Airbnb. Verified Airbnb Superhost, Guest favourite, in the top 5% of homes.{" "}
-                <a href={airbnbUrl("avalon")} target="_blank" rel="noopener noreferrer" className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
-                  Read all reviews
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </p>
-            </div>
+        <div className="frame grid items-stretch gap-8 px-5 py-16 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:px-[3.625rem] lg:py-[4.2rem]">
+          <div data-reveal="image" className="relative h-[16rem] overflow-hidden lg:h-auto">
+            <Image
+              src="/assets/images/villas/avalon/avalon-veranda-lounge.webp"
+              alt="Cane armchairs and lanterns on the veranda at Avalon Villa"
+              fill
+              sizes="(min-width: 900px) 60vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div data-reveal="up" style={delay(150)}>
+            <h2 className={h2}>What guests say</h2>
+            <p className="mb-7 mt-3 text-[0.9rem] leading-[1.45rem] text-ink-soft">
+              {airbnbListings.avalon.rating?.score.toFixed(1)} Star ratings on Airbnb. Verified Airbnb Superhost, Guest favourite, in the top 5% of homes.{" "}
+              <a href={airbnbUrl("avalon")} target="_blank" rel="noopener noreferrer" className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
+                Read all reviews
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
+            <TestimonialCarousel items={featuredTestimonials} />
           </div>
         </div>
       </section>
 
-      {/* Book */}
-      <section className="bg-ivory">
-        <div className="frame px-5 py-16 lg:px-[3.625rem] lg:py-[4.2rem]">
-          <div className="grid gap-10 lg:grid-cols-[22rem_1fr] lg:gap-12">
-            <div data-reveal="up">
-              <p className={eyebrow}>Book</p>
-              <h2 className={`mt-4 ${h2}`}>Book your stay</h2>
-              <p className="mt-4 max-w-[20rem] text-[1rem] leading-[1.55rem] text-ink-soft">
-                Booked securely on Airbnb. Meals, transfers and tours can be arranged once you&rsquo;ve booked.
-              </p>
-            </div>
-            <div data-reveal="up" style={delay(150)} className="lg:max-w-[34rem]">
-              <p className={`mb-3 ${eyebrow}`}>Kandy</p>
-              <dl className="border-b border-line">
-                {(["avalon", "acland", "both"] as const).map((key) => (
-                  <div key={key} className="flex items-baseline justify-between gap-4 border-t border-line py-4">
-                    <dt className="text-[0.95rem] text-ink">
-                      {airbnbListings[key].name}
-                      <span className="ml-3 text-[0.8rem] text-muted">sleeps {airbnbListings[key].sleeps}</span>
-                    </dt>
-                    <dd className="font-serif text-[1.35rem] text-ink">
-                      USD {airbnbListings[key].nightlyUSD} <span className="font-sans text-[0.75rem] text-muted">/ night</span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-4 text-[1rem] text-ink-soft">{discountNote}.</p>
-              <Link
-                href={bookHref}
-                className="sheen btn-primary mt-6"
-              >
-                Book on Airbnb
-              </Link>
-
-              <div data-place="coast" className="mt-10">
-                <p className={`mb-3 ${eyebrow}`}>Trincomalee</p>
-                <ul className="border-b border-line">
-                  {beachHouses.map((house) => (
-                    <li key={house.slug} className="flex items-baseline justify-between gap-4 border-t border-line py-4 text-[0.95rem] text-ink">
-                      <Link href={`/villas/${house.slug}`} className={`min-w-8 ${textLink}`}>
-                        {house.name}
-                      </Link>
-                      <span className="text-[0.8rem] text-muted">Rate on request</span>
-                    </li>
-                  ))}
-                </ul>
-                <a href={enquireHref()} target="_blank" rel="noopener noreferrer" className="sheen btn-primary mt-6">
-                  Ask on WhatsApp
-                  <span className="sr-only"> about the beach houses (opens in a new tab)</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <BookSection />
     </main>
   );
 }
