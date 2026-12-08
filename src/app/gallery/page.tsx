@@ -7,7 +7,7 @@ import { bookHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Photographs of Avalon Villa, Villa Acland and the grounds at Kintsugi Station in Kandy.",
+  description: "Photographs of the Kandy villas and the Trincomalee beach houses at Kintsugi Station.",
 };
 
 export default function GalleryPage() {
@@ -27,7 +27,7 @@ export default function GalleryPage() {
           Gallery
         </h1>
         <p style={delay(380)} className="enter-rise mt-[0.45rem] px-5 text-center font-serif text-[1.09rem] text-ink-soft">
-          Both villas, in photographs.
+          Kandy and Trincomalee, in photographs.
         </p>
         <GalleryGrid />
       </section>

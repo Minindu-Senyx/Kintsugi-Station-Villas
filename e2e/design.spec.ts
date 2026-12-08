@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /* The site's design rules, checked on every page at desktop and phone width. */
-const pages = ["/", "/villas", "/villas/avalon", "/villas/acland", "/gallery", "/about", "/contact"];
+const pages = ["/", "/kandy", "/trincomalee", "/villas/avalon", "/villas/acland", "/villas/238-k", "/gallery", "/about", "/contact"];
 
 for (const path of pages) {
   test.describe(path, () => {

@@ -4,8 +4,8 @@ import { bookHref, contact, primaryEmail, primaryPhone, secondaryPhone, social }
 
 const explore = [
   { href: "/", label: "Home" },
-  { href: "/villas/avalon", label: "Avalon Villa" },
-  { href: "/villas/acland", label: "Villa Acland" },
+  { href: "/kandy", label: "Kandy" },
+  { href: "/trincomalee", label: "Trincomalee" },
   { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -23,7 +23,7 @@ export default function SiteFooter() {
           <div>
             <SiteLogo fade className="h-[4.75rem] lg:h-[5rem]" />
             <p className="mt-4 max-w-[17rem] text-[0.85rem] leading-[1.3rem] text-on-dark-muted">
-              Two private villas on a quiet hillside in Kandy, Sri Lanka.
+              Private villas in the Kandy hills and on the Trincomalee coast, Sri Lanka.
             </p>
           </div>
 
@@ -67,6 +67,7 @@ export default function SiteFooter() {
                 </a>
               </li>
               <li className="py-[0.28rem] text-[0.78rem] text-on-dark-muted">{contact.coordinates}</li>
+              <li className="py-[0.28rem] text-[0.85rem] text-on-dark">Trincomalee, Sri Lanka</li>
             </ul>
           </div>
 

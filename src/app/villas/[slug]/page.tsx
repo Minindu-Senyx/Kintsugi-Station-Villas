@@ -2,20 +2,27 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BeachHouseView from "@/components/beach/BeachHouseView";
+import CoastBand from "@/components/beach/CoastBand";
 import PanoramaTour from "@/components/villas/PanoramaTour";
 import SpaceExplorer from "@/components/villas/SpaceExplorer";
 import VillaAmenities from "@/components/villas/VillaAmenities";
 import VillaGalleryLightbox from "@/components/villas/VillaGalleryLightbox";
+import { beachHouses, getBeachHouse } from "@/lib/beachHouses";
 import { airbnbListings, airbnbUrl, discountNote } from "@/lib/booking";
 import { delay } from "@/lib/motion";
 import { allVillas, getVillaBySlug, villas } from "@/lib/villas";
 
 export function generateStaticParams() {
-  return allVillas.map((v) => ({ slug: v.slug }));
+  return [...allVillas, ...beachHouses].map((v) => ({ slug: v.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const house = getBeachHouse(slug);
+  if (house) {
+    return { title: `${house.name} · Beach House in Trincomalee`, description: house.description };
+  }
   const villa = getVillaBySlug(slug);
 
   if (!villa) {
@@ -23,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   return {
-    title: `${villa.name} · Kintsugi Station Kandy`,
+    title: `${villa.name} · Kandy`,
     description: villa.summary,
   };
 }
@@ -34,6 +41,8 @@ const label = "eyebrow text-[0.7rem] tracking-[0.2em] text-muted";
 
 export default async function VillaDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const house = getBeachHouse(slug);
+  if (house) return <BeachHouseView house={house} />;
   const villa = getVillaBySlug(slug);
 
   if (!villa) {
@@ -250,6 +259,8 @@ export default async function VillaDetailPage({ params }: { params: Promise<{ sl
           </div>
         </div>
       </section>
+
+      <CoastBand />
     </main>
   );
 }

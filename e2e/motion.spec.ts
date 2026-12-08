@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
  * footer links that slide, underlines that draw in, and photos that ease towards you on hover.
  * These guard against the motion quietly disappearing in a redesign.
  */
-const pages = ["/", "/villas", "/villas/avalon", "/villas/acland", "/gallery", "/about", "/contact", "/does-not-exist"];
+const pages = ["/", "/kandy", "/trincomalee", "/villas/avalon", "/villas/acland", "/villas/238-k", "/gallery", "/about", "/contact", "/does-not-exist"];
 
 for (const path of pages) {
   test(`every gold button has the shimmer: ${path}`, async ({ page }) => {
@@ -41,7 +41,7 @@ test("the shimmer plays when a gold button is hovered", async ({ page, isMobile 
 
 test("the visible hero photo settles in slowly", async ({ page }) => {
   await page.goto("/");
-  const photo = page.locator('section[aria-roledescription="carousel"] img[alt]:not([alt=""])');
+  const photo = page.locator("main section img").first();
   expect(await photo.evaluate((el) => getComputedStyle(el).animationName)).toBe("settle");
   expect(await photo.evaluate((el) => parseFloat(getComputedStyle(el).animationDuration))).toBeGreaterThan(5);
 });

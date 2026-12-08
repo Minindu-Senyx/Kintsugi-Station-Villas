@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import BookingBar from "@/components/home/BookingBar";
-import HeroCarousel, { type HeroSlide } from "@/components/home/HeroCarousel";
+import HouseCards from "@/components/beach/HouseCards";
+import HomeHero from "@/components/home/HomeHero";
 import TestimonialCarousel from "@/components/home/TestimonialCarousel";
+import { beachHouses, enquireHref } from "@/lib/beachHouses";
 import { airbnbListings, airbnbUrl, bookHref, discountNote } from "@/lib/booking";
 import { delay } from "@/lib/motion";
 import { featuredTestimonials } from "@/lib/testimonials";
@@ -11,41 +12,8 @@ import { allVillas } from "@/lib/villas";
 const glimpses = [
   { src: "/assets/images/villas/avalon/avalon-veranda-dining.webp", alt: "Dining table on the veranda at Avalon Villa, open to the garden" },
   { src: "/assets/images/villas/acland/acland-balcony-chairs.webp", alt: "Wooden armchairs on the balcony at Villa Acland, among the branches of an old tree" },
-  { src: "/assets/images/villas/avalon/avalon-library.webp", alt: "The library and cinema room at Avalon Villa" },
-  { src: "/assets/images/villas/acland/acland-bedroom-bed.webp", alt: "King-size bed in the bedroom at Villa Acland" },
-];
-
-const heroSlides: HeroSlide[] = [
-  {
-    src: "/assets/images/villas/acland/acland-exterior-garden.webp",
-    alt: "Villa Acland from the garden, its teal walls and balcony among tall trees",
-    position: "50% 55%",
-  },
-  {
-    src: "/assets/images/villas/avalon/avalon-veranda-lounge.webp",
-    alt: "The veranda lounge at Avalon Villa, with cane armchairs and lanterns",
-    position: "50% 55%",
-  },
-  {
-    src: "/assets/images/grounds/entrance-gate.webp",
-    alt: "The open gate and stone path at the entrance to Kintsugi Station",
-    position: "50% 60%",
-  },
-  {
-    src: "/assets/images/grounds/estate-courtyard.webp",
-    alt: "Paved courtyard terrace shaded by lush canopy trees and decorative urns at Kintsugi Station",
-    position: "50% 55%",
-  },
-  {
-    src: "/assets/images/villas/acland/acland-bedroom-wide.webp",
-    alt: "The bedroom at Villa Acland, with windows onto the trees",
-    position: "50% 60%",
-  },
-  {
-    src: "/assets/images/villas/avalon/avalon-patio.webp",
-    alt: "The stone patio and teal walls of Avalon Villa, among the trees",
-    position: "50% 50%",
-  },
+  { src: "/assets/images/villas/252/252-sea-shutters.webp", alt: "Open timber shutters framing the sea at 252" },
+  { src: "/assets/images/villas/234-k/234-k-upper-deck.webp", alt: "The upper deck at 234-K, looking over the sea" },
 ];
 
 const eyebrow = "eyebrow text-[0.72rem] tracking-[0.2em] text-gold";
@@ -55,24 +23,13 @@ const textLink = "inline-flex min-h-6 items-center text-[0.85rem] font-medium te
 export default function HomePage() {
   return (
     <main id="main-content" tabIndex={-1}>
-      {/* Hero */}
-      <HeroCarousel slides={heroSlides} bar={<BookingBar />}>
-        <h1
-          style={delay(150)}
-          className="enter-rise max-w-[30rem] font-serif text-[2.5rem] leading-[1.08] text-white sm:text-[3rem] [text-shadow:0_1px_14px_rgba(6,20,30,0.45)] lg:text-[2.98rem] lg:leading-[3.02rem]"
-        >
-          Two private villas in the hills of Kandy
-        </h1>
-        <p style={delay(400)} className="enter-rise mt-[1rem] max-w-[24rem] text-[1rem] leading-[1.45rem] text-white [text-shadow:0_1px_10px_rgba(6,20,30,0.55)]">
-          A short walk from the Temple of the Tooth. Each villa is yours alone for the length of your stay.
-        </p>
-      </HeroCarousel>
+      <HomeHero />
 
       {/* The villas */}
       <section className="bg-ivory">
         <div className="frame px-5 py-16 lg:px-[3.625rem] lg:py-[4.2rem]">
           <div data-reveal="up" className="max-w-[30rem]">
-            <p className={eyebrow}>The villas</p>
+            <p className={eyebrow}>Kandy</p>
             <h2 className={`mt-4 ${h2}`}>Two villas, one quiet hillside</h2>
             <p className="mt-4 text-[1rem] leading-[1.55rem] text-ink-soft">
               Each villa is reserved for one party at a time, with breakfast included.
@@ -112,17 +69,38 @@ export default function HomePage() {
 
           <p data-reveal="up" className="mt-10 border-t border-line pt-5 text-[1rem] text-ink-soft">
             Travelling in a larger group? Book both villas together: sleeps {airbnbListings.both.sleeps}, USD {airbnbListings.both.nightlyUSD} a night.{" "}
-            <Link href="/villas" className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
+            <Link href="/kandy" className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
               Compare the villas
             </Link>
           </p>
         </div>
       </section>
 
+      {/* Trincomalee */}
+      <section data-place="coast" className="bg-linen">
+        <div className="frame px-5 py-16 lg:px-[3.625rem] lg:py-[4.2rem]">
+          <div data-reveal="up" className="mb-10 grid gap-4 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12">
+            <div>
+              <p className={eyebrow}>Trincomalee</p>
+              <h2 className={`mt-4 ${h2}`}>Four beach houses on the coast</h2>
+            </div>
+            <div>
+              <p className="text-[1rem] leading-[1.55rem] text-ink-soft">Courtyard houses close to the sand. Each one is let to one party at a time.</p>
+              <p className="mt-3">
+                <Link href="/trincomalee" className={textLink}>
+                  See the beach houses
+                </Link>
+              </p>
+            </div>
+          </div>
+          <HouseCards />
+        </div>
+      </section>
+
       {/* Photographs */}
       <section className="bg-ivory">
-        <div className="frame px-5 pb-16 lg:px-[3.625rem] lg:pb-[4.2rem]">
-          <div className="flex items-baseline justify-between gap-4 border-t border-line pt-6">
+        <div className="frame px-5 py-16 lg:px-[3.625rem] lg:py-[4.2rem]">
+          <div className="flex items-baseline justify-between gap-4">
             <p data-reveal="up" className={eyebrow}>
               Gallery
             </p>
@@ -174,6 +152,7 @@ export default function HomePage() {
               </p>
             </div>
             <div data-reveal="up" style={delay(150)} className="lg:max-w-[34rem]">
+              <p className={`mb-3 ${eyebrow}`}>Kandy</p>
               <dl className="border-b border-line">
                 {(["avalon", "acland", "both"] as const).map((key) => (
                   <div key={key} className="flex items-baseline justify-between gap-4 border-t border-line py-4">
@@ -194,6 +173,24 @@ export default function HomePage() {
               >
                 Book on Airbnb
               </Link>
+
+              <div data-place="coast" className="mt-10">
+                <p className={`mb-3 ${eyebrow}`}>Trincomalee</p>
+                <ul className="border-b border-line">
+                  {beachHouses.map((house) => (
+                    <li key={house.slug} className="flex items-baseline justify-between gap-4 border-t border-line py-4 text-[0.95rem] text-ink">
+                      <Link href={`/villas/${house.slug}`} className={`min-w-8 ${textLink}`}>
+                        {house.name}
+                      </Link>
+                      <span className="text-[0.8rem] text-muted">Rate on request</span>
+                    </li>
+                  ))}
+                </ul>
+                <a href={enquireHref()} target="_blank" rel="noopener noreferrer" className="sheen btn-primary mt-6">
+                  Ask on WhatsApp
+                  <span className="sr-only"> about the beach houses (opens in a new tab)</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

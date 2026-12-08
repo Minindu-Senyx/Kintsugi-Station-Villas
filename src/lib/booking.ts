@@ -75,4 +75,4 @@ export function airbnbUrl(key: ListingKey, { checkIn, checkOut, guests }: StayOp
 }
 
 /** Where every general "Book Now" button lands: the three listings side by side. */
-export const bookHref = "/villas#book";
+export const bookHref = "/kandy#book";

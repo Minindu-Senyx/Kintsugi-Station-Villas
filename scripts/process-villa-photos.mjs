@@ -7,6 +7,10 @@
  *   Villa/Entrance  -> public/assets/images/grounds
  *   Villa/360       -> public/assets/images/tours (equirectangular, for the 360 viewer)
  *
+ * The Trincomalee beach houses come from the owners' Airbnb photos in `AIRBNB/`
+ * (also git-ignored) and go to public/assets/images/villas/<house>.
+ * Either folder may be missing: only the sources that are present are rebuilt.
+ *
  * Every photo is resized to 2200px on its longest side and saved as WebP. The
  * originals are 8000px and 10 MB each, far too heavy for a web page.
  */
@@ -92,6 +96,76 @@ const photos = [
   ["360", "CAM_20261001132849_0050_D copy.jpg", "tours", "avalon-courtyard", PANORAMA, true],
 ];
 
+/** [folder in AIRBNB/, output house, brightness, [original, output name][]] */
+const beach = [
+  ["232 - k", "232-k", 1, [
+    ["ezgif.com-webp-to-jpg (13).jpg", "courtyard-chairs"],
+    ["ezgif.com-webp-to-jpg (15).jpg", "yellow-door"],
+    ["ezgif.com-webp-to-jpg (16).jpg", "hall-bicycles"],
+    ["IMG_0830small.jpg", "living-room"],
+    ["IMG_0860small.jpg", "bathroom"],
+    ["IMG_0871.JPG", "courtyard-beach-door"],
+    ["IMG_0901small.jpg", "loft"],
+    ["IMG_0905.JPG", "boat-doorway"],
+    ["IMG_7347.JPG", "sitting-corner"],
+  ]],
+  ["234 -k", "234-k", 1, [
+    ["dutch bay 1.jpg", "boat-on-beach"],
+    ["ezgif.com-webp-to-jpg (13).jpg", "side-passage"],
+    ["ezgif.com-webp-to-jpg (16).jpg", "kitchen-dining"],
+    ["IMG_2813.JPG", "bedroom"],
+    ["IMG_2831.JPG", "courtyard-table"],
+    ["IMG_2832.JPG", "courtyard-ladder"],
+    ["IMG_2834.JPG", "beach-door"],
+    ["IMG_2835.JPG", "upper-deck"],
+    ["IMG_2841.JPG", "courtyard"],
+    ["IMG_2842.JPG", "kitchen"],
+    ["IMG_7313.JPG", "living-room"],
+  ]],
+  ["238 - k", "238-k", 1.18, [
+    ["IMG_0769.JPG", "kitchen"],
+    ["IMG_0772.JPG", "terrace"],
+    ["IMG_0773.JPG", "bathroom"],
+    ["IMG_0779.JPG", "dining-table"],
+    ["IMG_0780.JPG", "living-room"],
+    ["IMG_0796.JPG", "pool"],
+    ["IMG_0813.JPG", "sea-windows"],
+    ["IMG_0814.JPG", "pool-deck"],
+    ["IMG_0828.JPG", "garden"],
+    ["IMG_9285.JPG", "hallway"],
+  ]],
+  ["252", "252", 1, [
+    ["IMG_7621a.jpg", "sofa"],
+    ["IMG_7641a.jpg", "courtyard"],
+    ["IMG_7663a.jpg", "bedroom-doorway"],
+    ["IMG_7675a.jpg", "lamp"],
+    ["IMG_7697a.jpg", "sea-shutters"],
+    ["IMG_7702a.jpg", "outdoor-shower"],
+    ["IMG_7706a.jpg", "boats"],
+    ["IMG_7713a.jpg", "outdoor-basin"],
+    ["IMG_7720a.jpg", "veranda"],
+    ["IMG_7742a.jpg", "front-wall"],
+  ]],
+];
+
+async function runBeach() {
+  const from = path.join(root, "AIRBNB");
+  if (!fs.existsSync(from)) return console.log("No AIRBNB folder: beach-house photos left as they are.");
+  for (const [folder, house, brightness, files] of beach) {
+    const outDir = path.join(out, "villas", house);
+    fs.mkdirSync(outDir, { recursive: true });
+    for (const [file, name] of files) {
+      const info = await sharp(path.join(from, folder, file))
+        .rotate()
+        .resize({ width: PHOTO, height: PHOTO, fit: "inside", withoutEnlargement: true })
+        .modulate({ brightness })
+        .webp({ quality: 80, effort: 5 })
+        .toFile(path.join(outDir, `${house}-${name}.webp`));
+      console.log(`villas/${house}/${house}-${name}.webp  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`);
+    }
+  }
+}
+
 /** Lift shadows and warm up underexposed exterior shots without clipping highlights. */
 async function liftShadows(pipeline) {
   const { data, info } = await pipeline.removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -118,9 +192,8 @@ async function liftShadows(pipeline) {
 }
 
 async function run() {
-  if (!fs.existsSync(source)) {
-    throw new Error(`Missing ${source}. Put the camera originals in a "Villa" folder in the project root.`);
-  }
+  await runBeach();
+  if (!fs.existsSync(source)) return console.log("No Villa folder: Kandy photos left as they are.");
   let done = 0;
   for (const [folder, file, dest, name, size = PHOTO, isPanorama = false, needsLift = false] of photos) {
     const input = path.join(source, folder, file);

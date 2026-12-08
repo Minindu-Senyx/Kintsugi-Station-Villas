@@ -11,8 +11,8 @@ import { navItems, type NavItem } from "@/lib/site";
  * gold hairline draws under links on hover, and the current page's underline
  * glides across to the new link on navigation (a shared view transition).
  *
- * "Villas" has a dropdown listing both villas. It is a disclosure, not an ARIA
- * menu: the link still goes to the Villas page, and a separate chevron button
+ * "Kandy" and "Trincomalee" each have a dropdown listing their houses. It is a disclosure, not an ARIA
+ * menu: the link still goes to the place's page, and a separate chevron button
  * opens the list (also on hover). Escape closes it and returns focus to the
  * button; ArrowDown from the button moves into the list.
  */
@@ -22,7 +22,7 @@ export default function NavLinks() {
   return (
     <ul className="flex items-center gap-[0.75rem] xl:gap-[1.35rem] 2xl:gap-[1.6rem] text-[max(14px,0.78rem)] text-ink-soft whitespace-nowrap">
       {navItems.map((item) => {
-        const active = item.href === pathname || (!!item.children && pathname.startsWith(`${item.href}/`));
+        const active = item.href === pathname || !!item.children?.some((child) => child.href === pathname);
         return item.children ? (
           <VillasMenu key={item.href} item={item} active={active} pathname={pathname} />
         ) : (
@@ -116,7 +116,7 @@ function VillasMenu({ item, active, pathname }: { item: NavItem; active: boolean
           type="button"
           aria-expanded={open}
           aria-controls={open ? menuId : undefined}
-          aria-label="Show villas"
+          aria-label={`Show ${item.label} houses`}
           onClick={() => setOpen((o) => !o)}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") {
@@ -168,7 +168,7 @@ function VillasMenu({ item, active, pathname }: { item: NavItem; active: boolean
                 onClick={() => setOpen(false)}
                 className="block rounded-[2px] px-[0.8rem] py-[0.55rem] text-[0.76rem] font-medium text-gold transition-colors hover:bg-linen/70 hover:text-gold-hover"
               >
-                Compare the villas
+                {item.allLabel}
               </Link>
             </li>
           </ul>

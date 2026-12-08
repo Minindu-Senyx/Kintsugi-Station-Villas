@@ -49,3 +49,4 @@ next-env.d.ts
 # the owners' camera originals (~600 MB); the site uses the resized copies in public/
 /Villa/
 /Villa-*/
+/AIRBNB/

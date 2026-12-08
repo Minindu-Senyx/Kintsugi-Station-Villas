@@ -43,6 +43,22 @@
   --color-on-dark-muted: #9eabb4;
 }
 
+/*
+ * Trincomalee wears its own colours. `data-place="coast"` re-points the same
+ * tokens, on one section or, when it is on <main>, on the whole page (header
+ * included). Contrast: harbour blue is 6.7:1 on the ground, 5.9:1 on sand.
+ */
+[data-place="coast"],
+html:has(main[data-place="coast"]) {
+  --color-ivory: #f3f1ec;
+  --color-linen: #e6e2d9;
+  --color-line: #d6d1c6;
+  --color-ink: #1d2530;
+  --color-gold: #2c5877;
+  --color-gold-hover: #1f4259;
+  --color-on-gold: #f3f1ec;
+}
+
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
@@ -400,7 +416,7 @@ label:has(.picker-input):focus-within {
     background-color 0.5s ease;
 }
 .site-header[data-scrolled] {
-  background-color: rgb(246 243 238 / 0.9);
+  background-color: color-mix(in srgb, var(--color-ivory) 90%, transparent);
   backdrop-filter: blur(12px) saturate(1.1);
   box-shadow:
     0 1px 0 rgb(12 16 14 / 0.05),

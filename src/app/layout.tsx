@@ -20,15 +20,15 @@ const figtree = Figtree({
   display: "swap",
 });
 
-const siteTitle = "Kintsugi Station · Kandy | Private Villas in Sri Lanka";
+const siteTitle = "Kintsugi Station | Private Villas in Kandy and Trincomalee";
 const siteDescription =
-  "Two private villas in the mist-veiled hills of Kandy, Sri Lanka: Avalon Villa (sleeps 6) and Villa Acland (sleeps 2), each reserved for one group at a time. Book on Airbnb.";
+  "Private villas in the hills of Kandy and beach houses on the Trincomalee coast, Sri Lanka, each reserved for one group at a time.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteTitle,
-    template: "%s | Kintsugi Station · Kandy",
+    template: "%s | Kintsugi Station",
   },
   description: siteDescription,
   openGraph: {

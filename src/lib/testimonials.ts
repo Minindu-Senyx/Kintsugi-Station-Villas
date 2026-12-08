@@ -1,4 +1,4 @@
-// Guest reviews transcribed from the Airbnb screenshots in Reviews/.
+// Guest reviews transcribed from the listing's Airbnb reviews.
 export type Testimonial = {
   name: string;
   date: string;

@@ -10,18 +10,32 @@ const capacity = (key: keyof typeof airbnbListings) => {
 };
 
 export type NavChild = { href: string; label: string; detail: string };
-export type NavItem = { href: string; label: string; children?: NavChild[] };
+export type NavItem = {
+  href: string;
+  label: string;
+  children?: NavChild[];
+  /** The last link in the dropdown, to the place's own page. */
+  allLabel?: string;
+};
 
-/** The two villas, plus both together: listed under "Villas" in the header menus. */
+/** The two villas, plus both together: listed under "Kandy" in the header menus. */
 export const villaMenu: NavChild[] = [
   { href: "/villas/avalon", label: "Avalon Villa", detail: capacity("avalon") },
   { href: "/villas/acland", label: "Villa Acland", detail: capacity("acland") },
   { href: bookHref, label: "Both villas together", detail: capacity("both") },
 ];
 
+/** The beach houses (details in lib/beachHouses.ts): listed under "Trincomalee". */
+export const beachMenu: NavChild[] = ["232-K", "234-K", "238-K", "252"].map((name) => ({
+  href: `/villas/${name.toLowerCase()}`,
+  label: name,
+  detail: "Beach house",
+}));
+
 export const navItems: NavItem[] = [
   { href: "/", label: "Home" },
-  { href: "/villas", label: "Villas", children: villaMenu },
+  { href: "/kandy", label: "Kandy", children: villaMenu, allLabel: "Compare the villas" },
+  { href: "/trincomalee", label: "Trincomalee", children: beachMenu, allLabel: "See the beach houses" },
   { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },

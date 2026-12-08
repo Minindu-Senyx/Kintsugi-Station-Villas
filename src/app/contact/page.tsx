@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/contact/ContactForm";
+import { driveFromKandy, enquireHref } from "@/lib/beachHouses";
 import { delay } from "@/lib/motion";
 import { bookHref, contact, distances, nearbyRecommendations, social } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Book Kintsugi Station on Airbnb, or message us on WhatsApp or by email with any questions. Avalon Villa and Villa Acland, Kandy, Sri Lanka.",
+    "Book Kintsugi Station on Airbnb, or message us on WhatsApp or by email with any questions. Villas in Kandy and beach houses in Trincomalee, Sri Lanka.",
 };
 
 const eyebrow = "eyebrow text-[0.72rem] tracking-[0.2em] text-gold";
@@ -60,7 +61,7 @@ export default function ContactPage() {
         <p style={delay(440)} className="enter-rise mt-3 text-[0.9rem] text-ink-soft">
           Ready to book?{" "}
           <Link href={bookHref} className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
-            See prices and availability on the Villas page
+            See prices and availability on the Kandy page
           </Link>
         </p>
       </section>
@@ -155,6 +156,28 @@ export default function ContactPage() {
               {nearbyRecommendations.join(" · ")}
             </p>
           </div>
+        </div>
+      </section>
+
+      <section id="trincomalee" data-place="coast" className="scroll-mt-6 bg-linen">
+        <div className={`${section} grid gap-8 lg:grid-cols-2 lg:gap-14`}>
+          <div data-reveal="up">
+            <p className={eyebrow}>Getting here · Trincomalee</p>
+            <h2 className={`mt-4 ${h2}`}>Finding the beach houses</h2>
+            <p className="mt-3 max-w-[24rem] text-[0.9rem] leading-[1.4rem] text-ink-soft">
+              The four houses are on the Trincomalee coast. Message us for directions, rates and free dates.
+            </p>
+            <a href={enquireHref()} target="_blank" rel="noopener noreferrer" className="sheen btn-primary mt-5">
+              Ask on WhatsApp
+              <span className="sr-only"> about the beach houses (opens in a new tab)</span>
+            </a>
+          </div>
+          <dl data-reveal="up" className="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-4 bg-ivory p-8 text-[0.95rem] text-ink">
+            <dt className="text-muted">Area</dt>
+            <dd>Trincomalee, east coast</dd>
+            <dt className="text-muted">From Kandy</dt>
+            <dd>{driveFromKandy}</dd>
+          </dl>
         </div>
       </section>
     </main>

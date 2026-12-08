@@ -5,7 +5,7 @@ import { test } from "@playwright/test";
  * e2e/screenshots/ (git-ignored) so a change can be checked by eye on desktop
  * and mobile. Run it alone with: npx playwright test e2e/screenshots.spec.ts
  */
-const pages = ["/", "/villas", "/villas/avalon", "/villas/acland", "/gallery", "/about", "/contact", "/does-not-exist"];
+const pages = ["/", "/kandy", "/trincomalee", "/villas/avalon", "/villas/acland", "/villas/238-k", "/gallery", "/about", "/contact", "/does-not-exist"];
 
 for (const path of pages) {
   test(`screenshot ${path}`, async ({ page }, info) => {

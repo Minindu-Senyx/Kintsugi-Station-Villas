@@ -3,12 +3,17 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { beachHouses } from "@/lib/beachHouses";
 import { delay } from "@/lib/motion";
 
 const categories = [
   "All",
   "Avalon Villa",
   "Villa Acland",
+  "232-K",
+  "234-K",
+  "238-K",
+  "252",
   "Suites & Bedrooms",
   "Living & Terraces",
   "Gardens & Outdoors",
@@ -201,8 +206,23 @@ const photos: Photo[] = [
   },
 ];
 
+// The first four photos of each beach house, interleaved so no house comes in a block.
+const beachPhotos: Photo[] = [0, 1, 2, 3].flatMap((i) =>
+  beachHouses.map((house) => {
+    const shot = house.gallery[i];
+    const room = { bedroom: BED, living: LIV, outdoor: OUT, all: OUT }[shot.category];
+    return {
+      id: shot.src,
+      src: shot.src,
+      alt: shot.alt,
+      caption: [shot.caption, house.name] as [string, string],
+      tags: [house.name as Photo["tags"][number], room],
+    };
+  }),
+);
+
 const featuredIds = ["passage", "veranda", "king", "jacuzzi", "cinema", "garden"];
-const remainingPhotos = photos.filter((photo) => !featuredIds.includes(photo.id));
+const remainingPhotos = [...beachPhotos, ...photos.filter((photo) => !featuredIds.includes(photo.id))];
 
 const byId = (id: string) => photos.find((p) => p.id === id)!;
 
@@ -257,7 +277,7 @@ export default function GalleryGrid() {
     if (!isOpen && dialog.open) dialog.close();
   }, [isOpen]);
 
-  const filtered = photos.filter((p) => filter !== "All" && p.tags.includes(filter as Exclude<Category, "All">));
+  const filtered = [...photos, ...beachPhotos].filter((p) => filter !== "All" && p.tags.includes(filter as Exclude<Category, "All">));
   // The lightbox steps through everything in the current view.
   const sequence = filter === "All" ? [...featuredIds.map(byId), ...remainingPhotos] : filtered;
   const index = active ? sequence.findIndex((p) => p.id === active.id) : -1;

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import CoastBand from "@/components/beach/CoastBand";
+import BookingBar from "@/components/home/BookingBar";
 import BookOnAirbnb from "@/components/villas/BookOnAirbnb";
 import { airbnbListings, airbnbUrl } from "@/lib/booking";
 import { delay } from "@/lib/motion";
@@ -8,7 +10,7 @@ import { contact } from "@/lib/site";
 import { allVillas } from "@/lib/villas";
 
 export const metadata: Metadata = {
-  title: "The Villas · Kandy Estate · Kintsugi Station",
+  title: "The Kandy Villas",
   description:
     "Two private villas in Kandy, Sri Lanka: Avalon Villa (3 bedrooms, sleeps 6) and Villa Acland (1 bedroom, sleeps 2), or book both together for 8. Reserve on Airbnb.",
 };
@@ -16,13 +18,13 @@ export const metadata: Metadata = {
 const eyebrow = "eyebrow text-[0.72rem] tracking-[0.2em] text-gold";
 const h2 = "font-serif text-[2.2rem] leading-[1.1] text-ink sm:text-[2.5rem]";
 
-export default function VillasOverviewPage() {
+export default function KandyPage() {
   return (
     <main id="main-content" tabIndex={-1} className="bg-ivory text-ink">
       {/* Title */}
       <section className="frame px-5 pb-8 pt-14 lg:px-[3.625rem] lg:pb-[2.5rem] lg:pt-[4rem]">
         <p style={delay(100)} className={`enter-rise ${eyebrow}`}>
-          The villas
+          Kandy
         </p>
         <h1 style={delay(220)} className="enter-rise mt-4 font-serif text-[2.8rem] leading-none sm:text-[3.6rem]">
           Avalon and Acland
@@ -31,6 +33,9 @@ export default function VillasOverviewPage() {
           Two private villas on a quiet Kandy hillside. Each is reserved for one party at a time. Book either one, or
           both together.
         </p>
+        <div style={delay(440)} className="enter-rise relative z-20 mt-8">
+          <BookingBar />
+        </div>
       </section>
 
       {/* The two villas */}
@@ -118,6 +123,8 @@ export default function VillasOverviewPage() {
           </div>
         </div>
       </section>
+
+      <CoastBand />
     </main>
   );
 }

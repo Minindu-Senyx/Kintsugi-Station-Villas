@@ -11,11 +11,11 @@ test("skip link jumps to the main content", async ({ page, isMobile }) => {
   await expect(page).toHaveURL(/#main-content$/);
 });
 
-test.describe("Villas menu", () => {
+test.describe("place menus", () => {
   test("desktop dropdown lists both villas and works from the keyboard", async ({ page, isMobile }) => {
     test.skip(!!isMobile, "desktop navigation only");
     await page.goto("/");
-    const toggle = page.getByRole("button", { name: "Show villas" });
+    const toggle = page.getByRole("button", { name: "Show Kandy houses" });
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
 
     await toggle.focus();
@@ -34,13 +34,13 @@ test.describe("Villas menu", () => {
     await expect(page).toHaveURL(/\/villas\/acland$/);
     await expect(page.getByRole("heading", { level: 1, name: "Villa Acland" })).toBeVisible();
     // The menu closes after navigating.
-    await expect(page.getByRole("button", { name: "Show villas" })).toHaveAttribute("aria-expanded", "false");
+    await expect(page.getByRole("button", { name: "Show Kandy houses" })).toHaveAttribute("aria-expanded", "false");
   });
 
   test("desktop dropdown opens on hover", async ({ page, isMobile }) => {
     test.skip(!!isMobile, "hover is a desktop behaviour");
     await page.goto("/");
-    await page.getByRole("link", { name: "Villas", exact: true }).hover();
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Kandy", exact: true }).hover();
     await expect(page.getByRole("link", { name: /Avalon Villa\s*3 bedrooms/ })).toBeVisible();
   });
 

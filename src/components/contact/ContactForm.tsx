@@ -10,7 +10,10 @@ const fieldClass =
   "block w-full rounded-[2px] border border-line-strong bg-white/60 px-[0.8rem] text-[0.9rem] text-ink transition-[border-color,background-color] duration-300 placeholder:text-muted hover:border-gold-hover focus:border-gold-hover focus:bg-white";
 const labelClass = "block text-[0.85rem] leading-none text-ink";
 
-const villaChoices = ["Not sure yet", "Avalon Villa", "Villa Acland", "Both villas"];
+const villaChoices = [
+  { place: "Kandy", names: ["Avalon Villa", "Villa Acland", "Both villas"] },
+  { place: "Trincomalee", names: ["232-K", "234-K", "238-K", "252"] },
+];
 
 /*
  * "Send us a message", delivered by formsubmit.co (see `messageForm` in
@@ -122,9 +125,14 @@ export default function ContactForm() {
           Which villa?
         </label>
         <div className="relative mt-[0.45rem]">
-          <select id="cf-villa" name="villa" defaultValue={villaChoices[0]} className={`h-[2.5rem] cursor-pointer appearance-none pr-[2.4rem] ${fieldClass}`}>
-            {villaChoices.map((v) => (
-              <option key={v}>{v}</option>
+          <select id="cf-villa" name="villa" defaultValue="Not sure yet" className={`h-[2.5rem] cursor-pointer appearance-none pr-[2.4rem] ${fieldClass}`}>
+            <option>Not sure yet</option>
+            {villaChoices.map((group) => (
+              <optgroup key={group.place} label={group.place}>
+                {group.names.map((name) => (
+                  <option key={name}>{name}</option>
+                ))}
+              </optgroup>
             ))}
           </select>
           <ChevronDown

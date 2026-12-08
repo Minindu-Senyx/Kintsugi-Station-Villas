@@ -7,8 +7,8 @@ test.beforeEach(async ({ context }) => {
   );
 });
 
-test("home booking bar opens the chosen Airbnb listing with dates and guests", async ({ page }) => {
-  await page.goto("/");
+test("Kandy booking bar opens the chosen Airbnb listing with dates and guests", async ({ page }) => {
+  await page.goto("/kandy");
   await page.getByRole("button", { name: /^Villa/ }).click();
   await page.getByRole("button", { name: /Villa Acland/ }).click();
   await page.getByLabel("Check-in date").fill("2027-02-10");
@@ -16,7 +16,7 @@ test("home booking bar opens the chosen Airbnb listing with dates and guests", a
 
   const [popup] = await Promise.all([
     page.waitForEvent("popup"),
-    page.getByRole("button", { name: "Book on Airbnb" }).click(),
+    page.getByRole("form", { name: "Check availability" }).getByRole("button", { name: "Book on Airbnb" }).click(),
   ]);
   const url = new URL(popup.url());
   expect(url.origin + url.pathname).toBe("https://www.airbnb.com/rooms/1253403062767505407");
@@ -26,7 +26,7 @@ test("home booking bar opens the chosen Airbnb listing with dates and guests", a
 });
 
 test("a smaller villa caps the party size", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/kandy");
   // Both villas together sleep 8; the default Avalon only sleeps 6.
   await page.getByRole("button", { name: /^Villa/ }).click();
   await page.getByRole("button", { name: /Both Villas/ }).click();
@@ -38,8 +38,8 @@ test("a smaller villa caps the party size", async ({ page }) => {
   await expect(page.getByRole("button", { name: /^Guests/ })).toContainText("2 guests");
 });
 
-test("every Book button on the villas page goes to Airbnb", async ({ page }) => {
-  await page.goto("/villas");
+test("every Book button on the Kandy page goes to Airbnb", async ({ page }) => {
+  await page.goto("/kandy");
   // Only the booking buttons in the page body (the footer's link goes to the booking section instead).
   const links = page.locator("main a", { hasText: "Book on Airbnb" });
   const count = await links.count();
@@ -55,6 +55,6 @@ test("header Book on Airbnb lands on the three listings", async ({ page, isMobil
   await page.goto("/gallery");
   if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
   await page.locator("header").getByRole("link", { name: "Book on Airbnb" }).first().click();
-  await expect(page).toHaveURL(/\/villas#book$/);
+  await expect(page).toHaveURL(/\/kandy#book$/);
   await expect(page.getByRole("heading", { name: "Book on Airbnb" })).toBeVisible();
 });
