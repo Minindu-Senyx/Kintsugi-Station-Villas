@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import GalleryGrid from "@/components/gallery/GalleryGrid";
 import { delay } from "@/lib/motion";
 import { bookHref } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Photographs of the Kandy villas and the Trincomalee beach houses at Kintsugi Station.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Villa and Beach House Photos",
+  description: "Photographs of our private villas in Kandy and beach houses in Trincomalee, Sri Lanka: bedrooms, living spaces, gardens and the sea.",
+  path: "/gallery",
+});
 
 export default function GalleryPage() {
   return (

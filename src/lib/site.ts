@@ -2,7 +2,7 @@ import { airbnbListings, bookHref } from "@/lib/booking";
 
 export { bookHref };
 
-export const siteUrl = "https://stationvillas.lk";
+export const siteUrl = "https://www.kintsugivillas.com";
 
 const capacity = (key: keyof typeof airbnbListings) => {
   const l = airbnbListings[key];

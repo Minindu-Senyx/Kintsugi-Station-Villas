@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import CoastBand from "@/components/beach/CoastBand";
@@ -9,11 +10,13 @@ import { delay } from "@/lib/motion";
 import { contact } from "@/lib/site";
 import { allVillas } from "@/lib/villas";
 
-export const metadata: Metadata = {
-  title: "The Kandy Villas",
+export const metadata: Metadata = pageMetadata({
+  title: "Private Villas in Kandy",
   description:
-    "Two private villas in Kandy, Sri Lanka: Avalon Villa (3 bedrooms, sleeps 6) and Villa Acland (1 bedroom, sleeps 2), or book both together for 8. Reserve on Airbnb.",
-};
+    "Avalon Villa (3 bedrooms, sleeps 6) and Villa Acland (1 bedroom, sleeps 2) in Kandy, Sri Lanka. Book one, or both together for 8, on Airbnb.",
+  path: "/kandy",
+  image: { url: "/assets/images/villas/avalon/avalon-patio.webp", alt: "Avalon Villa in Kandy" },
+});
 
 const eyebrow = "eyebrow text-[0.72rem] tracking-[0.2em] text-gold";
 const h2 = "font-serif text-[2.2rem] leading-[1.1] text-ink sm:text-[2.5rem]";

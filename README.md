@@ -96,8 +96,7 @@ the address isn't in the page source.
 
 ## Before launch
 
-- The domain (`siteUrl` in `src/lib/site.ts`) is `https://stationvillas.lk`.
-  Confirm whether the site is served with or without `www`.
+- The domain (`siteUrl` in `src/lib/site.ts`) is `https://www.kintsugivillas.com`.
 - Bookings go to Airbnb. Update rates, capacity and awards in
   `src/lib/booking.ts` when the listings change.
 - Add Facebook, Google Business, TripAdvisor and Booking.com links to `social`

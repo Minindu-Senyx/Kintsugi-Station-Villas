@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { QuoteMark } from "@/components/brand/QuoteMark";
 import { founders } from "@/lib/founders";
 import styles from "./about.module.css";
 import { team, teamPhoto } from "@/lib/team";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "Our Story: Restored Villas in Kandy",
   description:
-    "Two restored private villas set on a quiet, tree-filled Kandy hillside — a short walk from the Temple of the Tooth and the heart of town.",
-};
+    "Two restored private villas on a quiet, tree-filled Kandy hillside, a short walk from the Temple of the Tooth and the heart of town.",
+  path: "/about",
+});
 
 const materials = [
   {

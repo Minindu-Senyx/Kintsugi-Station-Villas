@@ -29,7 +29,7 @@ export default function BeachHouseView({ house }: { house: BeachHouse }) {
   return (
     <main id="main-content" tabIndex={-1} data-place="coast" className="bg-ivory text-ink">
       <section className="relative flex min-h-[36rem] flex-col overflow-hidden lg:h-[34rem] lg:min-h-0">
-        <Image src={house.heroImage} alt="" fill priority sizes="(min-width: 900px) 100vw, 230vw" className="enter-settle object-cover" />
+        <Image src={house.heroImage} alt={`${house.name}, a beach house in Trincomalee`} fill priority sizes="(min-width: 900px) 100vw, 230vw" className="enter-settle object-cover" />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/20 lg:bg-[linear-gradient(90deg,rgba(14,18,16,0.7)_0%,rgba(14,18,16,0.35)_55%,rgba(14,18,16,0.1)_100%)]"

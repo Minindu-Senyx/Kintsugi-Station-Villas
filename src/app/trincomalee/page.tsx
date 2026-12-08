@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import HouseCards from "@/components/beach/HouseCards";
 import { beachHouses, driveFromKandy, enquireHref } from "@/lib/beachHouses";
 import { delay } from "@/lib/motion";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Beach Houses in Trincomalee",
   description: "Four beach houses on the Trincomalee coast, Sri Lanka: 232-K, 234-K, 238-K and 252. Each is let to one party at a time.",
-};
+  path: "/trincomalee",
+  image: { url: "/assets/images/villas/252/252-boats.webp", alt: "Fishing boats on the beach seen through a window at 252" },
+});
 
 const eyebrow = "eyebrow text-[0.72rem] tracking-[0.2em] text-gold";
 const h2 = "font-serif text-[2.2rem] leading-[1.1] text-ink sm:text-[2.5rem]";

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import HouseCards from "@/components/beach/HouseCards";
@@ -6,8 +7,15 @@ import HomeHero from "@/components/home/HomeHero";
 import TestimonialCarousel from "@/components/home/TestimonialCarousel";
 import { airbnbListings, airbnbUrl } from "@/lib/booking";
 import { delay } from "@/lib/motion";
+import { organizationJsonLd, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import { featuredTestimonials } from "@/lib/testimonials";
 import { allVillas } from "@/lib/villas";
+
+export const metadata: Metadata = pageMetadata({
+  description: "Private villas in the hills of Kandy and beach houses on the Trincomalee coast, Sri Lanka, each reserved for one group at a time.",
+  path: "/",
+});
 
 const glimpses = [
   { src: "/assets/images/villas/avalon/avalon-veranda-dining.webp", alt: "Dining table on the veranda at Avalon Villa, open to the garden" },
@@ -23,6 +31,7 @@ const textLink = "inline-flex min-h-6 items-center text-[0.85rem] font-medium te
 export default function HomePage() {
   return (
     <main id="main-content" tabIndex={-1}>
+      <JsonLd data={organizationJsonLd} />
       <HomeHero />
 
       {/* The villas */}

@@ -11,6 +11,8 @@ import VillaGalleryLightbox from "@/components/villas/VillaGalleryLightbox";
 import { beachHouses, getBeachHouse } from "@/lib/beachHouses";
 import { airbnbListings, airbnbUrl, discountNote } from "@/lib/booking";
 import { delay } from "@/lib/motion";
+import { beachHouseJsonLd, breadcrumbJsonLd, pageMetadata, villaJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import { allVillas, getVillaBySlug, villas } from "@/lib/villas";
 
 export function generateStaticParams() {
@@ -21,7 +23,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const house = getBeachHouse(slug);
   if (house) {
-    return { title: `${house.name} · Beach House in Trincomalee`, description: house.description };
+    return pageMetadata({
+      title: `${house.name} Beach House, Trincomalee`,
+      description: `${house.name}: ${house.short} A private beach house in Trincomalee, Sri Lanka.`,
+      path: `/villas/${house.slug}`,
+      image: { url: house.heroImage, alt: `${house.name} beach house in Trincomalee` },
+    });
   }
   const villa = getVillaBySlug(slug);
 
@@ -29,10 +36,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: "Villa Not Found" };
   }
 
-  return {
-    title: `${villa.name} · Kandy`,
-    description: villa.summary,
-  };
+  const { bedrooms, maxGuests, nightlyUSD, feature } = villa.specs;
+  return pageMetadata({
+    title: `${villa.name}, Kandy: ${bedrooms}-Bedroom Villa`,
+    description: `Private ${bedrooms}-bedroom villa in Kandy, Sri Lanka, sleeping ${maxGuests}. ${feature}, breakfast included. From USD ${nightlyUSD} a night on Airbnb.`,
+    path: `/villas/${villa.slug}`,
+    image: { url: villa.heroImage, alt: `${villa.name} in Kandy` },
+  });
 }
 
 const eyebrow = "eyebrow text-[0.72rem] tracking-[0.2em] text-gold";
@@ -42,7 +52,15 @@ const label = "eyebrow text-[0.7rem] tracking-[0.2em] text-muted";
 export default async function VillaDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const house = getBeachHouse(slug);
-  if (house) return <BeachHouseView house={house} />;
+  if (house) {
+    return (
+      <>
+        <JsonLd data={beachHouseJsonLd(house)} />
+        <JsonLd data={breadcrumbJsonLd([["Home", "/"], ["Trincomalee", "/trincomalee"], [house.name, `/villas/${house.slug}`]])} />
+        <BeachHouseView house={house} />
+      </>
+    );
+  }
   const villa = getVillaBySlug(slug);
 
   if (!villa) {
@@ -60,9 +78,12 @@ export default async function VillaDetailPage({ params }: { params: Promise<{ sl
 
   return (
     <main id="main-content" tabIndex={-1} className="bg-ivory text-ink">
+      <JsonLd data={villaJsonLd(villa)} />
+      <JsonLd data={breadcrumbJsonLd([["Home", "/"], ["Kandy", "/kandy"], [villa.name, `/villas/${villa.slug}`]])} />
+
       {/* Hero */}
       <section className="relative flex min-h-[36rem] flex-col overflow-hidden lg:h-[34rem] lg:min-h-0">
-        <Image src={villa.heroImage} alt="" fill priority sizes="(min-width: 900px) 100vw, 230vw" className="enter-settle object-cover object-[50%_40%]" />
+        <Image src={villa.heroImage} alt={`${villa.name}, a private villa in Kandy`} fill priority sizes="(min-width: 900px) 100vw, 230vw" className="enter-settle object-cover object-[50%_40%]" />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/20 lg:bg-[linear-gradient(90deg,rgba(14,18,16,0.7)_0%,rgba(14,18,16,0.35)_55%,rgba(14,18,16,0.1)_100%)]"

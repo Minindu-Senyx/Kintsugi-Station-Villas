@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import ContactForm from "@/components/contact/ContactForm";
 import { driveFromKandy, enquireHref } from "@/lib/beachHouses";
 import { delay } from "@/lib/motion";
 import { bookHref, contact, distances, nearbyRecommendations, social } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact and Directions",
   description:
-    "Book Kintsugi Station on Airbnb, or message us on WhatsApp or by email with any questions. Villas in Kandy and beach houses in Trincomalee, Sri Lanka.",
-};
+    "Message us on WhatsApp or by email about our villas in Kandy and beach houses in Trincomalee, Sri Lanka. Directions and distances included.",
+  path: "/contact",
+});
 
 const eyebrow = "eyebrow text-[0.72rem] tracking-[0.2em] text-gold";
 const h2 = "font-serif text-[2.2rem] leading-[1.1] text-ink";
