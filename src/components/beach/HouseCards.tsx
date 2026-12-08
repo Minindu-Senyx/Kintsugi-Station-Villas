@@ -15,7 +15,7 @@ export default function HouseCards() {
                 src={house.cardImage}
                 alt=""
                 fill
-                sizes="(min-width: 900px) 23vw, 50vw"
+                sizes="(min-width: 900px) 46vw, 100vw"
                 className="object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.03]"
               />
             </span>

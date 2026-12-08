@@ -61,14 +61,14 @@ export default async function VillaDetailPage({ params }: { params: Promise<{ sl
   return (
     <main id="main-content" tabIndex={-1} className="bg-ivory text-ink">
       {/* Hero */}
-      <section className="relative min-h-[36rem] overflow-hidden lg:h-[34rem] lg:min-h-0">
-        <Image src={villa.heroImage} alt="" fill priority sizes="100vw" className="enter-settle object-cover object-[50%_40%]" />
+      <section className="relative flex min-h-[36rem] flex-col overflow-hidden lg:h-[34rem] lg:min-h-0">
+        <Image src={villa.heroImage} alt="" fill priority sizes="(min-width: 900px) 100vw, 230vw" className="enter-settle object-cover object-[50%_40%]" />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25 lg:bg-[linear-gradient(90deg,rgba(14,18,16,0.7)_0%,rgba(14,18,16,0.35)_55%,rgba(14,18,16,0.1)_100%)]"
+          className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/20 lg:bg-[linear-gradient(90deg,rgba(14,18,16,0.7)_0%,rgba(14,18,16,0.35)_55%,rgba(14,18,16,0.1)_100%)]"
         />
 
-        <div className="frame relative flex h-full flex-col justify-end px-5 pb-10 pt-28 sm:pb-12 lg:justify-center lg:px-[3.625rem] lg:pt-16">
+        <div className="frame relative flex flex-1 flex-col justify-end px-5 pb-10 pt-28 sm:pb-12 lg:justify-center lg:px-[3.625rem] lg:pt-16">
           <div className="max-w-2xl">
             <p style={delay(100)} className="enter-rise text-[0.72rem] leading-tight tracking-[0.2em] text-white/90 uppercase">
               {villa.eyebrow}

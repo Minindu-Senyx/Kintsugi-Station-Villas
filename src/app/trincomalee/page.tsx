@@ -93,8 +93,8 @@ export default function TrincomaleePage() {
           <div className="flex flex-col gap-[18svh]">
             {beachHouses.map((house, i) => (
               <article key={house.slug} className="sticky top-24 h-[70svh] min-h-[22rem] overflow-hidden bg-linen">
-                <Image src={house.heroImage} alt="" fill sizes="(min-width: 900px) 90vw, 100vw" className="object-cover" />
-                <div className="absolute inset-x-4 bottom-4 bg-ivory p-5 sm:right-auto sm:max-w-[22rem]">
+                <Image src={house.heroImage} alt="" fill sizes="(min-width: 900px) 90vw, 230vw" className="object-cover" />
+                <div className="absolute inset-x-4 top-4 bg-ivory p-5 sm:right-auto sm:max-w-[22rem]">
                   <p className="text-[0.72rem] tracking-[0.2em] text-gold">
                     0{i + 1} / 0{beachHouses.length}
                   </p>

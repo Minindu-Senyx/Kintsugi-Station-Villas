@@ -13,7 +13,7 @@ const doors = [
     alt: "Villa Acland from the garden, its teal walls and balcony among tall trees",
     position: "50% 45%",
     tagColour: "bg-[#816430]",
-    sizes: "(min-width: 900px) 60vw, 100vw",
+    sizes: "(min-width: 900px) 70vw, 120vw",
   },
   {
     href: "/trincomalee",
@@ -24,7 +24,7 @@ const doors = [
     alt: "Plunge pool and timber deck under palms at 238-K, with the sea beyond",
     position: "40% 50%",
     tagColour: "bg-[#2c5877]",
-    sizes: "(min-width: 900px) 40vw, 100vw",
+    sizes: "(min-width: 900px) 70vw, 120vw",
   },
 ];
 
