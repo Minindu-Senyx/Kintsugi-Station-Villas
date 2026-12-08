@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <main id="main-content" tabIndex={-1} className="bg-ivory">
-      <section className="pb-[1.95rem] pt-[2.2rem]">
+      <section className="pt-[2.2rem]">
         <p
           style={delay(100)}
           className="enter-rise eyebrow text-center font-serif text-[0.7rem] font-medium tracking-[0.36em] text-ink-soft"
