@@ -78,7 +78,7 @@ export default function HomePage() {
 
           <p data-reveal="up" className="mt-10 border-t border-line pt-5 text-[1rem] text-ink-soft">
             Travelling in a larger group? Book both villas together: sleeps {airbnbListings.both.sleeps}, USD {airbnbListings.both.nightlyUSD} a night.{" "}
-            <Link href="/kandy" className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
+            <Link href="/kandy" className="py-1 font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
               Compare the villas
             </Link>
           </p>
@@ -143,7 +143,7 @@ export default function HomePage() {
             <h2 className={h2}>What guests say</h2>
             <p className="mb-7 mt-3 text-[0.9rem] leading-[1.45rem] text-ink-soft">
               {airbnbListings.avalon.rating?.score.toFixed(1)} Star ratings on Airbnb. Verified Airbnb Superhost, Guest favourite, in the top 5% of homes.{" "}
-              <a href={airbnbUrl("avalon")} target="_blank" rel="noopener noreferrer" className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
+              <a href={airbnbUrl("avalon")} target="_blank" rel="noopener noreferrer" className="py-1 font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
                 Read all reviews
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>

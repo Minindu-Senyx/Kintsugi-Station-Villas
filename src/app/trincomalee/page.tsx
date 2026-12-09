@@ -52,7 +52,7 @@ export default function TrincomaleePage() {
             Trincomalee coast
           </p>
           <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
-            <div data-reveal="up" className="bg-linen p-8">
+            <div data-reveal="up" className="bg-linen p-8 lg:self-center">
               <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-4 text-[0.95rem]">
                 <dt className="text-muted">From Kandy</dt>
                 <dd>{driveFromKandy}</dd>

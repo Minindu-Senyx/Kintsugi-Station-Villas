@@ -116,7 +116,7 @@ export default function KandyPage() {
               <BookOnAirbnb />
               <p className="mt-6 text-[0.85rem] text-ink-soft">
                 Travelling with pets, or planning an event? Message us on{" "}
-                <a href={contact.people[0].whatsappHref} target="_blank" rel="noopener noreferrer" className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
+                <a href={contact.people[0].whatsappHref} target="_blank" rel="noopener noreferrer" className="py-1 font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
                   WhatsApp
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>{" "}

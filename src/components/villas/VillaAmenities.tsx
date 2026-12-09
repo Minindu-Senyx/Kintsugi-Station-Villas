@@ -37,7 +37,7 @@ export default function VillaAmenities({ amenities, highlights, villaName }: Pro
                 href={contact.people[0].whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover"
+                className="py-1 font-medium text-gold underline underline-offset-4 hover:text-gold-hover"
               >
                 Message us on WhatsApp
                 <span className="sr-only"> (opens in a new tab)</span>

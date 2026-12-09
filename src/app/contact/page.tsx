@@ -62,7 +62,7 @@ export default function ContactPage() {
         </p>
         <p style={delay(440)} className="enter-rise mt-3 text-[0.9rem] text-ink-soft">
           Ready to book?{" "}
-          <Link href={bookHref} className="font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
+          <Link href={bookHref} className="py-1 font-medium text-gold underline underline-offset-4 hover:text-gold-hover">
             See prices and availability on the Kandy page
           </Link>
         </p>
